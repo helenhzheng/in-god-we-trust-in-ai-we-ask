@@ -74,9 +74,11 @@ get_edge_coefs <- function(fit) {
 
 # --- ggplot2 parallel mediation path diagram (3-color, coef labels) ---
 # predictor_label / outcome_label: display names for the X and Y nodes
-make_path_diagram <- function(mediator_labels, coefs,
-                              predictor_label = "Religious Behavior\nFrequency",
-                              outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots") {
+# Both labels are required (no defaults), so a call that omits one fails instead of
+# silently drawing the wrong variable name.
+make_path_diagram <- function(mediator_labels, coefs, predictor_label, outcome_label) {
+  force(predictor_label)
+  force(outcome_label)
   # Auto-wrap long mediator labels to fit inside node boxes
   mediator_labels <- sapply(mediator_labels, function(s) {
     paste(strwrap(s, width = 20), collapse = "\n")

@@ -473,7 +473,9 @@ In Study 1, the parallel statistical model `r summary_str_rel_freq_s1`. In Study
 
 make_path_diagram(
   mediator_labels = rep_mediators_rel_freq_s1$names,
-  coefs = extract_path_coefs(parallel_rel_freq_s1, length(rep_mediators_rel_freq_s1$names))
+  coefs = extract_path_coefs(parallel_rel_freq_s1, length(rep_mediators_rel_freq_s1$names)),
+  predictor_label = "Self-Identified\nReligiosity",
+  outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -492,7 +494,9 @@ fmt_all_estimates_table(estimates_parallel_rel_freq_s1)
 
 make_path_diagram(
   mediator_labels = rep_mediators_rel_freq_s2$names,
-  coefs = extract_path_coefs(parallel_rel_freq_s2, length(rep_mediators_rel_freq_s2$names))
+  coefs = extract_path_coefs(parallel_rel_freq_s2, length(rep_mediators_rel_freq_s2$names)),
+  predictor_label = "Self-Identified\nReligiosity",
+  outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -515,7 +519,9 @@ In Study 1, the parallel statistical model `r summary_str_rs_freq_s1`. In Study 
 
 make_path_diagram(
   mediator_labels = rep_mediators_rs_freq_s1$names,
-  coefs = extract_path_coefs(parallel_rs_freq_s1, length(rep_mediators_rs_freq_s1$names))
+  coefs = extract_path_coefs(parallel_rs_freq_s1, length(rep_mediators_rs_freq_s1$names)),
+  predictor_label = "Religious Behavior\nFrequency",
+  outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -534,7 +540,9 @@ fmt_all_estimates_table(estimates_parallel_rs_freq_s1)
 
 make_path_diagram(
   mediator_labels = rep_mediators_rs_freq_s2$names,
-  coefs = extract_path_coefs(parallel_rs_freq_s2, length(rep_mediators_rs_freq_s2$names))
+  coefs = extract_path_coefs(parallel_rs_freq_s2, length(rep_mediators_rs_freq_s2$names)),
+  predictor_label = "Religious Behavior\nFrequency",
+  outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -557,7 +565,9 @@ In Study 1, the parallel statistical model `r summary_str_rel_int_s1`. In Study 
 
 make_path_diagram(
   mediator_labels = rep_mediators_rel_int_s1$names,
-  coefs = extract_path_coefs(parallel_rel_int_s1, length(rep_mediators_rel_int_s1$names))
+  coefs = extract_path_coefs(parallel_rel_int_s1, length(rep_mediators_rel_int_s1$names)),
+  predictor_label = "Self-Identified\nReligiosity",
+  outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -576,7 +586,9 @@ fmt_all_estimates_table(estimates_parallel_rel_int_s1)
 
 make_path_diagram(
   mediator_labels = rep_mediators_rel_int_s2$names,
-  coefs = extract_path_coefs(parallel_rel_int_s2, length(rep_mediators_rel_int_s2$names))
+  coefs = extract_path_coefs(parallel_rel_int_s2, length(rep_mediators_rel_int_s2$names)),
+  predictor_label = "Self-Identified\nReligiosity",
+  outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -599,7 +611,9 @@ In Study 1, the parallel statistical model `r summary_str_rs_int_s1`. In Study 2
 
 make_path_diagram(
   mediator_labels = rep_mediators_rs_int_s1$names,
-  coefs = extract_path_coefs(parallel_rs_int_s1, length(rep_mediators_rs_int_s1$names))
+  coefs = extract_path_coefs(parallel_rs_int_s1, length(rep_mediators_rs_int_s1$names)),
+  predictor_label = "Religious Behavior\nFrequency",
+  outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
@@ -618,7 +632,9 @@ fmt_all_estimates_table(estimates_parallel_rs_int_s1)
 
 make_path_diagram(
   mediator_labels = rep_mediators_rs_int_s2$names,
-  coefs = extract_path_coefs(parallel_rs_int_s2, length(rep_mediators_rs_int_s2$names))
+  coefs = extract_path_coefs(parallel_rs_int_s2, length(rep_mediators_rs_int_s2$names)),
+  predictor_label = "Religious Behavior\nFrequency",
+  outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
