@@ -63,6 +63,7 @@ prefer-html: true
 format:
   apaquarto-docx:
     toc: false
+    fig-dpi: 300
 ---
 
 ```{r setup_manuscript, include=FALSE}
