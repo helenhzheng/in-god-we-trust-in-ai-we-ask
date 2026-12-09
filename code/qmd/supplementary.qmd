@@ -209,12 +209,12 @@ make_cor_flextable(table_correlation_freq)
 #| fig-cap: "Religious Behavior Frequency and Self-Identified Religiosity Predicting Frequency of Seeking Moral Advice from AI Chatbots"
 #| apa-note: "Each panel shows jittered raw data points, a linear regression fit with 95% confidence band, and a LOESS trend line with 95% confidence band."
 
-p_freq_rs_s1 <- plot_scatter_cor(s1_core, "R_Score", "AI_Moral_Frequency",
+p_freq_rbf_s1 <- plot_scatter_cor(s1_core, "Rel_Behavior_Freq", "AI_Moral_Frequency",
                 x_label = "Religious Behavior Frequency",
                 y_label = "Frequency of Seeking Moral Advice from AI") +
   ggtitle("Study 1: Religious Behavior Frequency \u2192 Frequency")
 
-p_freq_rs_s2 <- plot_scatter_cor(s2_core, "R_Score", "AI_Moral_Frequency",
+p_freq_rbf_s2 <- plot_scatter_cor(s2_core, "Rel_Behavior_Freq", "AI_Moral_Frequency",
                 x_label = "Religious Behavior Frequency",
                 y_label = "Frequency of Seeking Moral Advice from AI") +
   ggtitle("Study 2: Religious Behavior Frequency \u2192 Frequency")
@@ -231,7 +231,7 @@ p_freq_rel_s2 <- plot_scatter_cor(s2_core, "Religiosity", "AI_Moral_Frequency",
   scale_x_continuous(name = "Self-Identified Religiosity", breaks = 1:7) +
   ggtitle("Study 2: Religiosity \u2192 Frequency")
 
-(p_freq_rs_s1 | p_freq_rs_s2) / (p_freq_rel_s1 | p_freq_rel_s2)
+(p_freq_rbf_s1 | p_freq_rbf_s2) / (p_freq_rel_s1 | p_freq_rel_s2)
 ```
 
 ### Predictor → AI Moral Interest
@@ -250,12 +250,12 @@ make_cor_flextable(table_correlation_int)
 #| fig-cap: "Religious Behavior Frequency and Self-Identified Religiosity Predicting Interest in Seeking Moral Advice from AI Chatbots"
 #| apa-note: "Each panel shows jittered raw data points, a linear regression fit with 95% confidence band, and a LOESS trend line with 95% confidence band."
 
-p_int_s1 <- plot_scatter_cor(s1_core, "R_Score", "AI_Moral_Interest",
+p_int_s1 <- plot_scatter_cor(s1_core, "Rel_Behavior_Freq", "AI_Moral_Interest",
                x_label = "Religious Behavior Frequency",
                y_label = "Interest in Seeking Moral Advice from AI") +
   ggtitle("Study 1: Religious Behavior Frequency \u2192 Interest")
 
-p_int_s2 <- plot_scatter_cor(s2_core, "R_Score", "AI_Moral_Interest",
+p_int_s2 <- plot_scatter_cor(s2_core, "Rel_Behavior_Freq", "AI_Moral_Interest",
                x_label = "Religious Behavior Frequency",
                y_label = "Interest in Seeking Moral Advice from AI") +
   ggtitle("Study 2: Religious Behavior Frequency \u2192 Interest")
@@ -291,14 +291,14 @@ make_study_reg_table(reg_rows_rel_freq)
 
 ### Religious Behavior Frequency → AI Moral Frequency
 
-@tbl-rs-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Frequency of Seeking Moral Advice from AI Chatbots.
+@tbl-rbf-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Frequency of Seeking Moral Advice from AI Chatbots.
 
-```{r tbl-rs-freq-regression}
-#| label: tbl-rs-freq-regression
+```{r tbl-rbf-freq-regression}
+#| label: tbl-rbf-freq-regression
 #| tbl-cap: "Religious Behavior Frequency Predicting Frequency of Seeking Moral Advice from AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rs_freq)
+make_study_reg_table(reg_rows_rbf_freq)
 ```
 
 ### Self-Identified Religiosity → AI Moral Interest
@@ -315,14 +315,14 @@ make_study_reg_table(reg_rows_rel_int)
 
 ### Religious Behavior Frequency → AI Moral Interest
 
-@tbl-rs-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Interest in Seeking Moral Advice from AI Chatbots.
+@tbl-rbf-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Interest in Seeking Moral Advice from AI Chatbots.
 
-```{r tbl-rs-int-regression}
-#| label: tbl-rs-int-regression
+```{r tbl-rbf-int-regression}
+#| label: tbl-rbf-int-regression
 #| tbl-cap: "Religious Behavior Frequency Predicting Interest in Seeking Moral Advice from AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rs_int)
+make_study_reg_table(reg_rows_rbf_int)
 ```
 
 ## Mediation Analyses
@@ -351,22 +351,22 @@ path_a_table_rel_s2
 
 #### Religious Behavior Frequency → Candidate Mediators
 
-@tbl-rs-patha-s1 and @tbl-rs-patha-s2 report the regression of religious behavior frequency onto each candidate mediator. Because the predictor → mediator path is identical regardless of the downstream outcome, these estimates underline both the Religious Behavior Frequency → Frequency and Religious Behavior Frequency → Interest mediation pathways.
+@tbl-rbf-patha-s1 and @tbl-rbf-patha-s2 report the regression of religious behavior frequency onto each candidate mediator. Because the predictor → mediator path is identical regardless of the downstream outcome, these estimates underline both the Religious Behavior Frequency → Frequency and Religious Behavior Frequency → Interest mediation pathways.
 
-```{r tbl-rs-patha-s1}
-#| label: tbl-rs-patha-s1
+```{r tbl-rbf-patha-s1}
+#| label: tbl-rbf-patha-s1
 #| tbl-cap: "Study 1: Religious Behavior Frequency Predicting Each Candidate Mediator"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation. These estimates apply to both the Religious Behavior Frequency → Frequency and Religious Behavior Frequency → Interest mediation pathways."
 
-path_a_table_rs_s1
+path_a_table_rbf_s1
 ```
 
-```{r tbl-rs-patha-s2}
-#| label: tbl-rs-patha-s2
+```{r tbl-rbf-patha-s2}
+#| label: tbl-rbf-patha-s2
 #| tbl-cap: "Study 2: Religious Behavior Frequency Predicting Each Candidate Mediator"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation. These estimates apply to both the Religious Behavior Frequency → Frequency and Religious Behavior Frequency → Interest mediation pathways."
 
-path_a_table_rs_s2
+path_a_table_rbf_s2
 ```
 
 ### Individual Mediation Analyses
@@ -393,20 +393,20 @@ mediation_table_from_results(ind_mediation_rel_freq_s2, selected_mediators = nam
 
 #### Religious Behavior Frequency → Mediator → AI Moral Frequency
 
-```{r tbl-rs-freq-s1-mediation}
-#| label: tbl-rs-freq-s1-mediation
+```{r tbl-rbf-freq-s1-mediation}
+#| label: tbl-rbf-freq-s1-mediation
 #| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (adjusted *p < .05) in at least one regression model are included."
 
-mediation_table_from_results(ind_mediation_rs_freq_s1, selected_mediators = names(rep_mediators_rs_freq_s1$mediators))
+mediation_table_from_results(ind_mediation_rbf_freq_s1, selected_mediators = names(rep_mediators_rbf_freq_s1$mediators))
 ```
 
-```{r tbl-rs-freq-s2-mediation}
-#| label: tbl-rs-freq-s2-mediation
+```{r tbl-rbf-freq-s2-mediation}
+#| label: tbl-rbf-freq-s2-mediation
 #| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (adjusted *p < .05) in at least one regression model are included."
 
-mediation_table_from_results(ind_mediation_rs_freq_s2, selected_mediators = names(rep_mediators_rs_freq_s2$mediators))
+mediation_table_from_results(ind_mediation_rbf_freq_s2, selected_mediators = names(rep_mediators_rbf_freq_s2$mediators))
 ```
 
 #### Self-Identified Religiosity → Mediator → AI Moral Interest
@@ -429,20 +429,20 @@ mediation_table_from_results(ind_mediation_rel_int_s2, selected_mediators = name
 
 #### Religious Behavior Frequency → Mediator → AI Moral Interest
 
-```{r tbl-rs-int-s1-mediation}
-#| label: tbl-rs-int-s1-mediation
+```{r tbl-rbf-int-s1-mediation}
+#| label: tbl-rbf-int-s1-mediation
 #| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
-mediation_table_from_results(ind_mediation_rs_int_s1, selected_mediators = names(rep_mediators_rs_int_s1$mediators))
+mediation_table_from_results(ind_mediation_rbf_int_s1, selected_mediators = names(rep_mediators_rbf_int_s1$mediators))
 ```
 
-```{r tbl-rs-int-s2-mediation}
-#| label: tbl-rs-int-s2-mediation
+```{r tbl-rbf-int-s2-mediation}
+#| label: tbl-rbf-int-s2-mediation
 #| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
-mediation_table_from_results(ind_mediation_rs_int_s2, selected_mediators = names(rep_mediators_rs_int_s2$mediators))
+mediation_table_from_results(ind_mediation_rbf_int_s2, selected_mediators = names(rep_mediators_rbf_int_s2$mediators))
 ```
 
 ### Parallel Mediation Analyses {#sec-supp-parallel}
@@ -452,14 +452,14 @@ mediation_table_from_results(ind_mediation_rs_int_s2, selected_mediators = names
 summary_str_rel_freq_s1 <- fmt_parallel_summary_apa(summary_parallel_rel_freq_s1, "AI moral frequency", full = FALSE)
 summary_str_rel_freq_s2 <- fmt_parallel_summary_apa(summary_parallel_rel_freq_s2, full = FALSE)
 
-summary_str_rs_freq_s1  <- fmt_parallel_summary_apa(summary_parallel_rs_freq_s1, "AI moral frequency", full = FALSE)
-summary_str_rs_freq_s2  <- fmt_parallel_summary_apa(summary_parallel_rs_freq_s2, full = FALSE)
+summary_str_rbf_freq_s1  <- fmt_parallel_summary_apa(summary_parallel_rbf_freq_s1, "AI moral frequency", full = FALSE)
+summary_str_rbf_freq_s2  <- fmt_parallel_summary_apa(summary_parallel_rbf_freq_s2, full = FALSE)
 
 summary_str_rel_int_s1  <- fmt_parallel_summary_apa(summary_parallel_rel_int_s1, "AI moral interest", full = FALSE)
 summary_str_rel_int_s2  <- fmt_parallel_summary_apa(summary_parallel_rel_int_s2, full = FALSE)
 
-summary_str_rs_int_s1   <- fmt_parallel_summary_apa(summary_parallel_rs_int_s1, "AI moral interest", full = FALSE)
-summary_str_rs_int_s2   <- fmt_parallel_summary_apa(summary_parallel_rs_int_s2, full = FALSE)
+summary_str_rbf_int_s1   <- fmt_parallel_summary_apa(summary_parallel_rbf_int_s1, "AI moral interest", full = FALSE)
+summary_str_rbf_int_s2   <- fmt_parallel_summary_apa(summary_parallel_rbf_int_s2, full = FALSE)
 ```
 
 #### Self-Identified Religiosity → AI Moral Frequency
@@ -510,48 +510,48 @@ fmt_all_estimates_table(estimates_parallel_rel_freq_s2)
 
 #### Religious Behavior Frequency → AI Moral Frequency
 
-In Study 1, the parallel statistical model `r summary_str_rs_freq_s1`. In Study 2, the model `r summary_str_rs_freq_s2`. Path diagrams (@fig-rs-freq-parallel-s1, @fig-rs-freq-parallel-s2) and full parameter estimate tables (@tbl-rs-freq-s1-parallel, @tbl-rs-freq-s2-parallel) present these results.
+In Study 1, the parallel statistical model `r summary_str_rbf_freq_s1`. In Study 2, the model `r summary_str_rbf_freq_s2`. Path diagrams (@fig-rbf-freq-parallel-s1, @fig-rbf-freq-parallel-s2) and full parameter estimate tables (@tbl-rbf-freq-s1-parallel, @tbl-rbf-freq-s2-parallel) present these results.
 
-```{r fig-rs-freq-parallel-s1, fig.width=6.5, fig.height=5.1}
-#| label: fig-rs-freq-parallel-s1
+```{r fig-rbf-freq-parallel-s1, fig.width=6.5, fig.height=5.1}
+#| label: fig-rbf-freq-parallel-s1
 #| fig-cap: "Study 1: Parallel Mediation Diagram (Religious Behavior Frequency → AI Moral Frequency)"
 #| apa-note: "Edge labels show unstandardized b (standardized β in parentheses) and unstandardized percentile bootstrap 95% CI in brackets based on 5,000 bootstrap simulations. Mediator intercorrelations included in the model but omitted for clarity."
 
 make_path_diagram(
-  mediator_labels = rep_mediators_rs_freq_s1$names,
-  coefs = extract_path_coefs(parallel_rs_freq_s1, length(rep_mediators_rs_freq_s1$names)),
+  mediator_labels = rep_mediators_rbf_freq_s1$names,
+  coefs = extract_path_coefs(parallel_rbf_freq_s1, length(rep_mediators_rbf_freq_s1$names)),
   predictor_label = "Religious Behavior\nFrequency",
   outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
-```{r tbl-rs-freq-s1-parallel}
-#| label: tbl-rs-freq-s1-parallel
+```{r tbl-rbf-freq-s1-parallel}
+#| label: tbl-rbf-freq-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Frequency)"
 #| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
-fmt_all_estimates_table(estimates_parallel_rs_freq_s1)
+fmt_all_estimates_table(estimates_parallel_rbf_freq_s1)
 ```
 
-```{r fig-rs-freq-parallel-s2, fig.width=6.5, fig.height=6}
-#| label: fig-rs-freq-parallel-s2
+```{r fig-rbf-freq-parallel-s2, fig.width=6.5, fig.height=6}
+#| label: fig-rbf-freq-parallel-s2
 #| fig-cap: "Study 2: Parallel Mediation Diagram (Religious Behavior Frequency → AI Moral Frequency)"
 #| apa-note: "Edge labels show unstandardized b (standardized β in parentheses) and unstandardized percentile bootstrap 95% CI in brackets based on 5,000 bootstrap simulations. Mediator intercorrelations included in the model but omitted for clarity."
 
 make_path_diagram(
-  mediator_labels = rep_mediators_rs_freq_s2$names,
-  coefs = extract_path_coefs(parallel_rs_freq_s2, length(rep_mediators_rs_freq_s2$names)),
+  mediator_labels = rep_mediators_rbf_freq_s2$names,
+  coefs = extract_path_coefs(parallel_rbf_freq_s2, length(rep_mediators_rbf_freq_s2$names)),
   predictor_label = "Religious Behavior\nFrequency",
   outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
-```{r tbl-rs-freq-s2-parallel}
-#| label: tbl-rs-freq-s2-parallel
+```{r tbl-rbf-freq-s2-parallel}
+#| label: tbl-rbf-freq-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Frequency)"
 #| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
-fmt_all_estimates_table(estimates_parallel_rs_freq_s2)
+fmt_all_estimates_table(estimates_parallel_rbf_freq_s2)
 ```
 
 #### Self-Identified Religiosity → AI Moral Interest
@@ -602,48 +602,48 @@ fmt_all_estimates_table(estimates_parallel_rel_int_s2)
 
 #### Religious Behavior Frequency → AI Moral Interest
 
-In Study 1, the parallel statistical model `r summary_str_rs_int_s1`. In Study 2, the model `r summary_str_rs_int_s2`. Path diagrams (@fig-rs-int-parallel-s1, @fig-rs-int-parallel-s2) and full parameter estimate tables (@tbl-rs-int-s1-parallel, @tbl-rs-int-s2-parallel) present these results.
+In Study 1, the parallel statistical model `r summary_str_rbf_int_s1`. In Study 2, the model `r summary_str_rbf_int_s2`. Path diagrams (@fig-rbf-int-parallel-s1, @fig-rbf-int-parallel-s2) and full parameter estimate tables (@tbl-rbf-int-s1-parallel, @tbl-rbf-int-s2-parallel) present these results.
 
-```{r fig-rs-int-parallel-s1, fig.width=6.5, fig.height=5}
-#| label: fig-rs-int-parallel-s1
+```{r fig-rbf-int-parallel-s1, fig.width=6.5, fig.height=5}
+#| label: fig-rbf-int-parallel-s1
 #| fig-cap: "Study 1: Parallel Mediation Diagram (Religious Behavior Frequency → AI Moral Interest)"
 #| apa-note: "Edge labels show unstandardized b (standardized β in parentheses) and unstandardized percentile bootstrap 95% CI in brackets based on 5,000 bootstrap simulations. Mediator intercorrelations included in the model but omitted for clarity."
 
 make_path_diagram(
-  mediator_labels = rep_mediators_rs_int_s1$names,
-  coefs = extract_path_coefs(parallel_rs_int_s1, length(rep_mediators_rs_int_s1$names)),
+  mediator_labels = rep_mediators_rbf_int_s1$names,
+  coefs = extract_path_coefs(parallel_rbf_int_s1, length(rep_mediators_rbf_int_s1$names)),
   predictor_label = "Religious Behavior\nFrequency",
   outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
-```{r tbl-rs-int-s1-parallel}
-#| label: tbl-rs-int-s1-parallel
+```{r tbl-rbf-int-s1-parallel}
+#| label: tbl-rbf-int-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Interest)"
 #| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
-fmt_all_estimates_table(estimates_parallel_rs_int_s1)
+fmt_all_estimates_table(estimates_parallel_rbf_int_s1)
 ```
 
-```{r fig-rs-int-parallel-s2, fig.width=6.5, fig.height=5}
-#| label: fig-rs-int-parallel-s2
+```{r fig-rbf-int-parallel-s2, fig.width=6.5, fig.height=5}
+#| label: fig-rbf-int-parallel-s2
 #| fig-cap: "Study 2: Parallel Mediation Diagram (Religious Behavior Frequency → AI Moral Interest)"
 #| apa-note: "Edge labels show unstandardized b (standardized β in parentheses) and unstandardized percentile bootstrap 95% CI in brackets based on 5,000 bootstrap simulations. Mediator intercorrelations included in the model but omitted for clarity."
 
 make_path_diagram(
-  mediator_labels = rep_mediators_rs_int_s2$names,
-  coefs = extract_path_coefs(parallel_rs_int_s2, length(rep_mediators_rs_int_s2$names)),
+  mediator_labels = rep_mediators_rbf_int_s2$names,
+  coefs = extract_path_coefs(parallel_rbf_int_s2, length(rep_mediators_rbf_int_s2$names)),
   predictor_label = "Religious Behavior\nFrequency",
   outcome_label = "Interest in Seeking\nMoral Advice from\nAI Chatbots"
 )
 ```
 
-```{r tbl-rs-int-s2-parallel}
-#| label: tbl-rs-int-s2-parallel
+```{r tbl-rbf-int-s2-parallel}
+#| label: tbl-rbf-int-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Interest)"
 #| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
-fmt_all_estimates_table(estimates_parallel_rs_int_s2)
+fmt_all_estimates_table(estimates_parallel_rbf_int_s2)
 ```
 
 ## Moderation Analyses {#sec-supp-moderation}
@@ -691,38 +691,38 @@ plt_rel_ai_freq | plt_rel_ov_freq
 
 ### Religious Behavior Frequency × Access → AI Moral Frequency
 
-```{r tbl-rs-freq-moderation-supp}
-#| label: tbl-rs-freq-moderation-supp
+```{r tbl-rbf-freq-moderation-supp}
+#| label: tbl-rbf-freq-moderation-supp
 #| tbl-cap: "Moderation Analysis: Religious Behavior Frequency Predicting AI Moral Frequency Moderated by Access"
 
 make_moderation_table(
-  moderation_rs_freq_s2_ai,
-  moderation_rs_freq_s2_overall,
+  moderation_rbf_freq_s2_ai,
+  moderation_rbf_freq_s2_overall,
   pred_name = "Religious Behavior Frequency",
   mod1_name = "AI Chatbot Access",
   mod2_name = "Overall Source Access"
 )
 ```
 
-```{r fig-rs-freq-moderation-supp, fig.width=12, fig.height=5}
-#| label: fig-rs-freq-moderation-supp
+```{r fig-rbf-freq-moderation-supp, fig.width=12, fig.height=5}
+#| label: fig-rbf-freq-moderation-supp
 #| fig-cap: "Religious Behavior Frequency and Frequency of Seeking AI Moral Advice Moderated by Access"
 #| apa-note: "Each panel shows predicted regression slopes at low (16th percentile), medium (50th percentile), and high (84th percentile) access levels with 95% confidence bands."
 
-plt_rs_ai_freq <- make_mod_plot(moderation_rs_freq_s2_ai, "AI_Moral_Access", ai_vals,
+plt_rbf_ai_freq <- make_mod_plot(moderation_rbf_freq_s2_ai, "AI_Moral_Access", ai_vals,
                                 "AI Chatbot Access",
-                                x_var = "R_Score",
+                                x_var = "Rel_Behavior_Freq",
                                 x_label = "Religious Behavior Frequency",
                                 y_label = "Frequency of Seeking Moral Advice from AI Chatbots") +
   ggtitle("AI Chatbot Access")
-plt_rs_ov_freq <- make_mod_plot(moderation_rs_freq_s2_overall, "Moral_Access", overall_vals,
+plt_rbf_ov_freq <- make_mod_plot(moderation_rbf_freq_s2_overall, "Moral_Access", overall_vals,
                                 "Overall Source Access",
-                                x_var = "R_Score",
+                                x_var = "Rel_Behavior_Freq",
                                 x_label = "Religious Behavior Frequency",
                                 y_label = "Frequency of Seeking Moral Advice from AI Chatbots") +
   ggtitle("Overall Source Access")
 
-plt_rs_ai_freq | plt_rs_ov_freq
+plt_rbf_ai_freq | plt_rbf_ov_freq
 ```
 
 ### Self-Identified Religiosity × Access → AI Moral Interest
@@ -763,34 +763,34 @@ plt_rel_ai_int | plt_rel_ov_int
 
 ### Religious Behavior Frequency × Access → AI Moral Interest
 
-```{r tbl-rs-int-moderation}
-#| label: tbl-rs-int-moderation
+```{r tbl-rbf-int-moderation}
+#| label: tbl-rbf-int-moderation
 #| tbl-cap: "Moderation Analysis: Religious Behavior Frequency Predicting AI Moral Interest Moderated by Access"
 
 make_moderation_table(
-  moderation_rs_int_s2_ai,
-  moderation_rs_int_s2_overall,
+  moderation_rbf_int_s2_ai,
+  moderation_rbf_int_s2_overall,
   pred_name = "Religious Behavior Frequency",
   mod1_name = "AI Chatbot Access",
   mod2_name = "Overall Source Access"
 )
 ```
 
-```{r fig-rs-int-moderation, fig.width=12, fig.height=5}
-#| label: fig-rs-int-moderation
+```{r fig-rbf-int-moderation, fig.width=12, fig.height=5}
+#| label: fig-rbf-int-moderation
 #| fig-cap: "Religious Behavior Frequency and Interest in Seeking AI Moral Advice Moderated by Access"
 #| apa-note: "Each panel shows predicted regression slopes at low (16th percentile), medium (50th percentile), and high (84th percentile) access levels with 95% confidence bands."
 
-plt_rs_ai_int <- make_mod_plot(moderation_rs_int_s2_ai, "AI_Moral_Access", ai_vals,
+plt_rbf_ai_int <- make_mod_plot(moderation_rbf_int_s2_ai, "AI_Moral_Access", ai_vals,
                                 "AI Chatbot Access",
                                 y_label = "Interest in Seeking Moral Advice from AI Chatbots") +
   ggtitle("AI Chatbot Access")
-plt_rs_ov_int <- make_mod_plot(moderation_rs_int_s2_overall, "Moral_Access", overall_vals,
+plt_rbf_ov_int <- make_mod_plot(moderation_rbf_int_s2_overall, "Moral_Access", overall_vals,
                                 "Overall Source Access",
                                 y_label = "Interest in Seeking Moral Advice from AI Chatbots") +
   ggtitle("Overall Source Access")
 
-plt_rs_ai_int | plt_rs_ov_int
+plt_rbf_ai_int | plt_rbf_ov_int
 ```
 
 ## Study Variable Correlation Analysis

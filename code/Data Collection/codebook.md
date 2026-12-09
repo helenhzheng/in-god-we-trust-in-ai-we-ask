@@ -214,8 +214,8 @@ Columns that were collected but not analyzed in the manuscript are marked in bol
 | 199 | `Faith_8` | Which of the following religious affiliations do you identify with? - Selected Choice - Sikh | Demographic |
 | 200 | `Faith_9` | Which of the following religious affiliations do you identify with? - Selected Choice - Other | Demographic |
 | 201 | `Faith_9_TEXT` | Which of the following religious affiliations do you identify with? - Other - Text | Demographic |
-| 202 | `Services` | How often do you attend religious services? | Predictor (R_Score component) |
-| 203 | `Pray` | How often do you pray? | Predictor (R_Score component) |
+| 202 | `Services` | How often do you attend religious services? | Predictor (Rel_Behavior_Freq component) |
+| 203 | `Pray` | How often do you pray? | Predictor (Rel_Behavior_Freq component) |
 | 204 | `Age` | What is your age (in years)? | Covariate / Demographic |
 | 205 | `Gender` | With which gender do you identify? - Selected Choice | Demographic |
 | 206 | `Gender_4_TEXT` | With which gender do you identify? - An identity not listed - Text | Demographic |
@@ -458,8 +458,8 @@ Study 1 collected-but-not-reported columns include: (a) general (non-moral) advi
 | 213 | `Faith_8` | Which of the following religious affiliations do you identify with? - Selected Choice - Sikh | Demographic |
 | 214 | `Faith_9` | Which of the following religious affiliations do you identify with? - Selected Choice - Other | Demographic |
 | 215 | `Faith_9_TEXT` | Which of the following religious affiliations do you identify with? - Other - Text | Demographic |
-| 216 | `Service` | How often do you attend religious services? | Predictor (R_Score component) |
-| 217 | `Pray` | How often do you pray? | Predictor (R_Score component) |
+| 216 | `Service` | How often do you attend religious services? | Predictor (Rel_Behavior_Freq component) |
+| 217 | `Pray` | How often do you pray? | Predictor (Rel_Behavior_Freq component) |
 | 218 | `Age` | What is your age (in years)? | Covariate / Demographic |
 | 219 | `Gender` | With which gender do you identify? - Selected Choice | Demographic |
 | 220 | `Gender_4_TEXT` | With which gender do you identify? - An identity not listed - Text | Demographic |

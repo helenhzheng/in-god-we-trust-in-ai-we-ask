@@ -103,19 +103,19 @@ make_cor_flextable <- function(df) {
 }
 
 # --- Build standard correlation summary data frame ---
-build_cor_table <- function(cor_rs_s1, cor_rs_s2, cor_rel_s1, cor_rel_s2, s1_data, s2_data) {
+build_cor_table <- function(cor_rbf_s1, cor_rbf_s2, cor_rel_s1, cor_rel_s2, s1_data, s2_data) {
   data.frame(
     Predictor = c("Self-Identified Religiosity", "Self-Identified Religiosity", "Religious Behavior Frequency", "Religious Behavior Frequency"),
     Study = c("Study 1", "Study 2", "Study 1", "Study 2"),
     N     = c(nrow(s1_data), nrow(s2_data), nrow(s1_data), nrow(s2_data)),
     r     = fmt_no_zero(c(cor_rel_s1$estimate, cor_rel_s2$estimate,
-                          cor_rs_s1$estimate,  cor_rs_s2$estimate), 2),
+                          cor_rbf_s1$estimate,  cor_rbf_s2$estimate), 2),
     t     = sprintf("%.2f", c(cor_rel_s1$statistic, cor_rel_s2$statistic,
-                              cor_rs_s1$statistic,  cor_rs_s2$statistic)),
+                              cor_rbf_s1$statistic,  cor_rbf_s2$statistic)),
     df    = c(cor_rel_s1$parameter, cor_rel_s2$parameter,
-              cor_rs_s1$parameter,  cor_rs_s2$parameter),
+              cor_rbf_s1$parameter,  cor_rbf_s2$parameter),
     p     = c(apa_p(cor_rel_s1$p.value), apa_p(cor_rel_s2$p.value),
-              apa_p(cor_rs_s1$p.value),  apa_p(cor_rs_s2$p.value)),
+              apa_p(cor_rbf_s1$p.value),  apa_p(cor_rbf_s2$p.value)),
     check.names = FALSE
   )
 }

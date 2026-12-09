@@ -11,31 +11,31 @@ if (!exists("MANUSCRIPT_MODE") || !MANUSCRIPT_MODE) {
 
 ### Question 2: Is Religious Behavior Frequency Positively Associated With the Frequency of Seeking Moral Advice From AI Chatbots?
 
-Religious behavior frequency was constructed by averaging the self-reported frequency of religious service attendance and prayer, capturing both social and individual aspects of religious engagement. Religious behavior frequency was positively and significantly correlated with the frequency of seeking moral advice from AI chatbots in both Study 1 (`r fmt_cor_apa(correlation_rs_freq_s1, power_correlation_rs_freq_s1)`) and Study 2 (`r fmt_cor_apa(correlation_rs_freq_s2, power_correlation_rs_freq_s2)`) as shown in @fig-q2-collage.
+Religious behavior frequency was constructed by averaging the self-reported frequency of religious service attendance and prayer, capturing both social and individual aspects of religious engagement. Religious behavior frequency was positively and significantly correlated with the frequency of seeking moral advice from AI chatbots in both Study 1 (`r fmt_cor_apa(correlation_rbf_freq_s1, power_correlation_rbf_freq_s1)`) and Study 2 (`r fmt_cor_apa(correlation_rbf_freq_s2, power_correlation_rbf_freq_s2)`) as shown in @fig-q2-collage.
 
-Follow-up linear regression analyses confirmed that religious behavior frequency significantly and positively predicted the frequency of seeking moral advice from AI chatbots. In multiple regression models controlling for age, education, income, SES and political leaning, religious behavior frequency remained a significant predictor in both Study 1 (`r fmt_lm_apa(regression_rs_freq_s1, "R_Score", include_ci = FALSE)`) and Study 2 (`r fmt_lm_apa(regression_rs_freq_s2, "R_Score", include_ci = FALSE)`) as shown in @tbl-rs-freq-regression in the Supplementary Materials.
+Follow-up linear regression analyses confirmed that religious behavior frequency significantly and positively predicted the frequency of seeking moral advice from AI chatbots. In multiple regression models controlling for age, education, income, SES and political leaning, religious behavior frequency remained a significant predictor in both Study 1 (`r fmt_lm_apa(regression_rbf_freq_s1, "Rel_Behavior_Freq", include_ci = FALSE)`) and Study 2 (`r fmt_lm_apa(regression_rbf_freq_s2, "Rel_Behavior_Freq", include_ci = FALSE)`) as shown in @tbl-rbf-freq-regression in the Supplementary Materials.
 
 ```{r setup-q2-inline-variables, include=FALSE}
 # --- Pre-extracted beta estimates for comparison paragraph ---
-beta_regression_rs_freq_s1  <- apa_lm_summary(regression_rs_freq_s1, "R_Score")["Estimate"]
-beta_regression_rs_freq_s2  <- apa_lm_summary(regression_rs_freq_s2, "R_Score")["Estimate"]
+beta_regression_rbf_freq_s1  <- apa_lm_summary(regression_rbf_freq_s1, "Rel_Behavior_Freq")["Estimate"]
+beta_regression_rbf_freq_s2  <- apa_lm_summary(regression_rbf_freq_s2, "Rel_Behavior_Freq")["Estimate"]
 beta_regression_rel_freq_s1 <- apa_lm_summary(regression_rel_freq_s1, "Religiosity")["Estimate"]
 beta_regression_rel_freq_s2 <- apa_lm_summary(regression_rel_freq_s2, "Religiosity")["Estimate"]
 ```
 
-Religious behavior frequency is consistently and positively associated with the frequency of seeking moral advice from AI chatbots in both studies, with effects that were robust to the inclusion of demographic covariates. Although self-identified religiosity reflects symbolic self-identification of being religious, we cannot deduce how they engage with religion in day to day life. In contrast, the religious behavior frequency measure averages concrete, self-reported frequencies of religious service attendance and prayer with frequency anchors ranging from never to once a day or more, capturing both social (attendance) and individual (prayer) facets of religious practice. In both studies, the effect sizes for religious behavior frequency consistently exceeded those of self-identified religiosity (multiple regression models: Study 1, $\beta_{\text{religious behavior frequency}} = `r beta_regression_rs_freq_s1`$ vs. $\beta_{\text{self-identified religiosity}} = `r beta_regression_rel_freq_s1`$; Study 2, $\beta_{\text{religious behavior frequency}} = `r beta_regression_rs_freq_s2`$ vs. $\beta_{\text{self-identified religiosity}} = `r beta_regression_rel_freq_s2`$). This pattern suggests that active, ongoing religious behavior, rather than self-identification alone, is the stronger predictor of the inclination to consult AI chatbots on moral issues. Henceforth, all subsequent analyses in the main text focus on religious behavior frequency results while parallel results for self-identified religiosity are reported in the Supplementary Materials.
+Religious behavior frequency is consistently and positively associated with the frequency of seeking moral advice from AI chatbots in both studies, with effects that were robust to the inclusion of demographic covariates. Although self-identified religiosity reflects symbolic self-identification of being religious, we cannot deduce how they engage with religion in day to day life. In contrast, the religious behavior frequency measure averages concrete, self-reported frequencies of religious service attendance and prayer with frequency anchors ranging from never to once a day or more, capturing both social (attendance) and individual (prayer) facets of religious practice. In both studies, the effect sizes for religious behavior frequency consistently exceeded those of self-identified religiosity (multiple regression models: Study 1, $\beta_{\text{religious behavior frequency}} = `r beta_regression_rbf_freq_s1`$ vs. $\beta_{\text{self-identified religiosity}} = `r beta_regression_rel_freq_s1`$; Study 2, $\beta_{\text{religious behavior frequency}} = `r beta_regression_rbf_freq_s2`$ vs. $\beta_{\text{self-identified religiosity}} = `r beta_regression_rel_freq_s2`$). This pattern suggests that active, ongoing religious behavior, rather than self-identification alone, is the stronger predictor of the inclination to consult AI chatbots on moral issues. Henceforth, all subsequent analyses in the main text focus on religious behavior frequency results while parallel results for self-identified religiosity are reported in the Supplementary Materials.
 
 ```{r fig-q2-collage, fig.width=12, fig.height=3.6}
 #| label: fig-q2-collage
 #| fig-cap: "Religious Behavior Frequency and Frequency of Seeking Moral Advice from AI Chatbots"
 #| apa-note: "Each panel shows jittered raw data points, a linear regression fit with 95% confidence band, and a LOESS trend line with 95% confidence band."
 
-s1_plt <- plot_scatter_cor(s1_core, "R_Score", "AI_Moral_Frequency",
+s1_plt <- plot_scatter_cor(s1_core, "Rel_Behavior_Freq", "AI_Moral_Frequency",
              x_label = "Religious Behavior Frequency",
              y_label = "Frequency of Seeking Moral Advice from AI Chatbots") +
   ggtitle("Study 1")
 
-s2_plt <- plot_scatter_cor(s2_core, "R_Score", "AI_Moral_Frequency",
+s2_plt <- plot_scatter_cor(s2_core, "Rel_Behavior_Freq", "AI_Moral_Frequency",
              x_label = "Religious Behavior Frequency",
              y_label = "Frequency of Seeking Moral Advice from AI Chatbots") +
   ggtitle("Study 2")

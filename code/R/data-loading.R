@@ -121,7 +121,7 @@ Study1 <- Study1 %>%
     Service = Services # normalise field name to match Study 2
   ) %>%
   recode_demographics() %>%
-  mutate(R_Score = (Service + Pray) / 2)
+  mutate(Rel_Behavior_Freq = (Service + Pray) / 2)
 
 Study1_date <- get_date_range(Study1)
 
@@ -141,7 +141,7 @@ Study2 <- Study2 %>%
     is.na(Q_DuplicateRespondent)
   ) %>%
   recode_demographics() %>%
-  mutate(R_Score = (Service + Pray) / 2)
+  mutate(Rel_Behavior_Freq = (Service + Pray) / 2)
 
 Study2_date <- get_date_range(Study2)
 
@@ -173,7 +173,7 @@ s1_core <- data.frame(
   AI_Valence_Moral = Study1$AI_Valence_moral,
   AI_Authority_Moral = Study1$AI_Authority_Moral,
   Religiosity = Study1$Religiosity,
-  R_Score = Study1$R_Score,
+  Rel_Behavior_Freq = Study1$Rel_Behavior_Freq,
   Age = Study1$Age,
   Education = Study1$Education,
   Income = Study1$Income,
@@ -247,7 +247,7 @@ s2_core <- data.frame(
   Authority_MFQ_2 = rowSums(Study2 %>% dplyr::select(starts_with("MFQ_2_Authority"))),
   Authority_MAC = rowSums(Study2[, c(192, 193, 194)]),
   Religiosity = Study2$Religiosity,
-  R_Score = rowMeans(Study2[, c("Service", "Pray")]),
+  Rel_Behavior_Freq = rowMeans(Study2[, c("Service", "Pray")]),
   Age = Study2$Age,
   Education = Study2$Education,
   Political = Study2$Political_overall,

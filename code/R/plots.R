@@ -196,12 +196,12 @@ make_path_diagram <- function(mediator_labels, coefs, predictor_label, outcome_l
 }
 
 # --- Interaction (moderation) plot: predicted lines at low/med/high moderator ---
-# model        : fitted lm with R_Score * moderator_var interaction
+# model        : fitted lm with Rel_Behavior_Freq * moderator_var interaction
 # moderator_var: string name of the moderator column in the data
 # mod_vals     : named numeric vector of three moderator quantiles (low/med/high)
 # mod_label    : legend title for the moderator
 make_mod_plot <- function(model, moderator_var, mod_vals, mod_label,
-                          x_var = "R_Score",
+                          x_var = "Rel_Behavior_Freq",
                           x_label = "Religious Behavior Frequency",
                           y_label = "Frequency of Seeking Moral Advice from AI Chatbots",
                           x_limits = c(1, 7),
