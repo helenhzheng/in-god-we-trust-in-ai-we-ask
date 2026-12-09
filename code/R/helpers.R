@@ -51,7 +51,7 @@ add_stars <- function(p) {
 
 # --- Format correlation test result for inline APA text ---
 fmt_cor_apa <- function(cor_test, power_val = NULL) {
-  r_str <- fmt_no_zero(cor_test$estimate, 3)
+  r_str <- fmt_no_zero(cor_test$estimate, 2)
   t_stat <- sprintf("%.2f", cor_test$statistic)
   df <- cor_test$parameter
   p_str <- apa_p(cor_test$p.value)
@@ -71,13 +71,13 @@ fmt_ind_raw <- function(df, mediator_name, include_ci = TRUE) {
   }
   ci_str <- if (include_ci) {
     paste0(", 95% CI [",
-           fmt_no_zero(row$LL, 3), ", ",
-           fmt_no_zero(row$UL, 3), "]")
+           fmt_no_zero(row$LL, 2), ", ",
+           fmt_no_zero(row$UL, 2), "]")
   } else {
     ""
   }
   paste0(
-    "*β* = ", fmt_no_zero(row$indirect_ab, 3), ci_str
+    "*β* = ", fmt_no_zero(row$indirect_ab, 2), ci_str
   )
 }
 
@@ -93,13 +93,13 @@ fmt_para_raw <- function(fit, mediator_index, include_ci = TRUE) {
     return("")
   }
 
-  b_val <- sprintf("%.3f", row_pe$est[1])
-  beta_val <- fmt_no_zero(row_std$est.std[1], 3)
+  b_val <- sprintf("%.2f", row_pe$est[1])
+  beta_val <- fmt_no_zero(row_std$est.std[1], 2)
 
   ci_str <- if (include_ci) {
     paste0(", 95% CI [",
-           sprintf("%.3f", row_pe$ci.lower[1]), ", ",
-           sprintf("%.3f", row_pe$ci.upper[1]), "]")
+           sprintf("%.2f", row_pe$ci.lower[1]), ", ",
+           sprintf("%.2f", row_pe$ci.upper[1]), "]")
   } else {
     ""
   }
@@ -120,23 +120,23 @@ extract_parallel_model_summary <- function(fit, x_var, y_var) {
   tie_pe <- pe[pe$lhs == "total_indirect" & pe$op == ":=", ]
   tie_std <- std[std$lhs == "total_indirect" & std$op == ":=", ]
   
-  tie_unstd_b <- sprintf("%.3f", tie_pe$est[1])
-  tie_beta    <- fmt_no_zero(tie_std$est.std[1], 3)
-  tie_ci_l    <- sprintf("%.3f", tie_pe$ci.lower[1])
-  tie_ci_u    <- sprintf("%.3f", tie_pe$ci.upper[1])
+  tie_unstd_b <- sprintf("%.2f", tie_pe$est[1])
+  tie_beta    <- fmt_no_zero(tie_std$est.std[1], 2)
+  tie_ci_l    <- sprintf("%.2f", tie_pe$ci.lower[1])
+  tie_ci_u    <- sprintf("%.2f", tie_pe$ci.upper[1])
   tie_p       <- apa_p(tie_pe$pvalue[1], eq = FALSE)
 
   r2_val <- inspect(fit, "r2")[y_var]
-  r2 <- fmt_no_zero(r2_val, 3)
-  r2_pct <- formatC(round(r2_val * 100, 1), format = "f", digits = 1)
+  r2 <- fmt_no_zero(r2_val, 2)
+  r2_pct <- formatC(round(r2_val * 100, 2), format = "f", digits = 2)
 
   cp_pe <- pe[pe$lhs == y_var & pe$rhs == x_var & pe$op == "~", ]
   cp_std <- std[std$lhs == y_var & std$rhs == x_var & std$op == "~", ]
   
-  cp_unstd_b <- sprintf("%.3f", cp_pe$est[1])
-  cp_beta    <- fmt_no_zero(cp_std$est.std[1], 3)
-  cp_ci_l    <- sprintf("%.3f", cp_pe$ci.lower[1])
-  cp_ci_u    <- sprintf("%.3f", cp_pe$ci.upper[1])
+  cp_unstd_b <- sprintf("%.2f", cp_pe$est[1])
+  cp_beta    <- fmt_no_zero(cp_std$est.std[1], 2)
+  cp_ci_l    <- sprintf("%.2f", cp_pe$ci.lower[1])
+  cp_ci_u    <- sprintf("%.2f", cp_pe$ci.upper[1])
   cp_p       <- apa_p(cp_pe$pvalue[1], eq = FALSE)
 
   list(
@@ -225,15 +225,15 @@ apa_lm_summary <- function(model, predictor, standardized = TRUE) {
     }
   }
 
-  fmt_num <- function(val, d = 3) {
+  fmt_num <- function(val, d = 2) {
     if (standardized) fmt_no_zero(val, d) else sprintf(paste0("%.", d, "f"), val)
   }
 
   c(
-    Estimate = fmt_num(est, 3),
-    SE       = fmt_num(se, 3),
-    LL       = fmt_num(ci[1], 3),
-    UL       = fmt_num(ci[2], 3),
+    Estimate = fmt_num(est, 2),
+    SE       = fmt_num(se, 2),
+    LL       = fmt_num(ci[1], 2),
+    UL       = fmt_num(ci[2], 2),
     p        = apa_p(p_val, eq = FALSE)
   )
 }
@@ -260,7 +260,7 @@ fmt_lm_apa <- function(model, predictor, standardized = TRUE, include_r2 = TRUE,
   )
 
   if (include_r2) {
-    adj_r2 <- fmt_no_zero(summary(model)$adj.r.squared, 3)
+    adj_r2 <- fmt_no_zero(summary(model)$adj.r.squared, 2)
     res <- paste0(res, ", $\\text{Adjusted } R^2 = ", adj_r2, "$")
   }
 

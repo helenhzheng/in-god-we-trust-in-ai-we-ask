@@ -840,7 +840,7 @@ cor_tbl_pilot <- data.frame(
   Study = c("Pilot 1", "Pilot 2"),
   N     = c(nrow(P1), nrow(P2)),
   r     = fmt_no_zero(c(pilot_cor_p1$estimate, pilot_cor_p2$estimate), 2),
-  t     = round(c(pilot_cor_p1$statistic, pilot_cor_p2$statistic), 2),
+  t     = sprintf("%.2f", c(pilot_cor_p1$statistic, pilot_cor_p2$statistic)),
   df    = c(pilot_cor_p1$parameter, pilot_cor_p2$parameter),
   p     = c(apa_p(pilot_cor_p1$p.value), apa_p(pilot_cor_p2$p.value)),
   check.names = FALSE

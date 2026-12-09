@@ -52,10 +52,10 @@ get_edge_coefs <- function(fit) {
     paste(std$lhs, std$op, std$rhs)
   )]
 
-  fmt_std   <- function(x, d = 3) fmt_no_zero(x, d)
-  fmt_unstd <- function(x, d = 3) {
+  fmt_std   <- function(x, d = 2) fmt_no_zero(x, d)
+  fmt_unstd <- function(x, d = 2) {
     if (length(x) == 0 || all(is.na(x))) return("--")
-    sprintf("%.3f", x[1])
+    sprintf("%.2f", x[1])
   }
   function(lhs_val, rhs_val) {
     row <- pe[pe$lhs == lhs_val & pe$op == "~" & pe$rhs == rhs_val, ]

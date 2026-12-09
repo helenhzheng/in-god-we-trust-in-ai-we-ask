@@ -109,8 +109,8 @@ build_cor_table <- function(cor_rs_s1, cor_rs_s2, cor_rel_s1, cor_rel_s2, s1_dat
     Study = c("Study 1", "Study 2", "Study 1", "Study 2"),
     N     = c(nrow(s1_data), nrow(s2_data), nrow(s1_data), nrow(s2_data)),
     r     = fmt_no_zero(c(cor_rel_s1$estimate, cor_rel_s2$estimate,
-                          cor_rs_s1$estimate,  cor_rs_s2$estimate), 3),
-    t     = sprintf("%.3f", c(cor_rel_s1$statistic, cor_rel_s2$statistic,
+                          cor_rs_s1$estimate,  cor_rs_s2$estimate), 2),
+    t     = sprintf("%.2f", c(cor_rel_s1$statistic, cor_rel_s2$statistic,
                               cor_rs_s1$statistic,  cor_rs_s2$statistic)),
     df    = c(cor_rel_s1$parameter, cor_rel_s2$parameter,
               cor_rs_s1$parameter,  cor_rs_s2$parameter),
@@ -289,12 +289,12 @@ run_mediation_analyses <- function(
 mediation_table_from_results <- function(results_df, selected_mediators = NULL) {
   formatted_df <- data.frame(
     Mediators   = results_df$Mediator,
-    path_a      = paste0(fmt_no_zero(results_df$path_a, 3),   add_stars(results_df$path_a_p)),
-    path_b      = paste0(fmt_no_zero(results_df$path_b, 3),   add_stars(results_df$path_b_p)),
-    indirect_ab = paste0(fmt_no_zero(results_df$indirect_ab, 3), add_stars(results_df$indirect_ab_p)),
-    LL          = fmt_no_zero(results_df$LL, 3),
-    UL          = fmt_no_zero(results_df$UL, 3),
-    direct_c    = paste0(fmt_no_zero(results_df$direct_c, 3), add_stars(results_df$direct_c_p)),
+    path_a      = paste0(fmt_no_zero(results_df$path_a, 2),   add_stars(results_df$path_a_p)),
+    path_b      = paste0(fmt_no_zero(results_df$path_b, 2),   add_stars(results_df$path_b_p)),
+    indirect_ab = paste0(fmt_no_zero(results_df$indirect_ab, 2), add_stars(results_df$indirect_ab_p)),
+    LL          = fmt_no_zero(results_df$LL, 2),
+    UL          = fmt_no_zero(results_df$UL, 2),
+    direct_c    = paste0(fmt_no_zero(results_df$direct_c, 2), add_stars(results_df$direct_c_p)),
     prop.med    = sprintf("%.2f%%", results_df$prop.med),
     stringsAsFactors = FALSE
   )
@@ -382,29 +382,29 @@ create_demo_summary <- function(dataset, dataset_name) {
   sl$`Data Collection Date` <- get_date_range(dataset)
   sl$`Sample Size (N)` <- nrow(dataset)
   sl$`Age (Mean +/- SD)` <- paste0(
-    round(mean(dataset$Age, na.rm = TRUE), 2), " +/- ",
-    round(sd(dataset$Age, na.rm = TRUE), 2)
+    sprintf("%.2f", mean(dataset$Age, na.rm = TRUE)), " +/- ",
+    sprintf("%.2f", sd(dataset$Age, na.rm = TRUE))
   )
 
   # Gender
   gc <- dataset %>% group_by(Gender) %>%
     summarise(Count = n(), .groups = "drop") %>%
-    mutate(Pct = round((Count / sum(Count)) * 100, 2))
+    mutate(Pct = sprintf("%.2f", (Count / sum(Count)) * 100))
   for (g in c("Woman", "Man", "Other", "Prefer not to disclose")) {
     row <- gc %>% filter(Gender == g)
-    sl[[paste0("Gender - ", g)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0%)"
+    sl[[paste0("Gender - ", g)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0.00%)"
   }
 
   # SES
   sl$`SES (1-10) (Mean +/- SD)` <- paste0(
-    round(mean(dataset$SES, na.rm = TRUE), 2), " +/- ",
-    round(sd(dataset$SES, na.rm = TRUE), 2)
+    sprintf("%.2f", mean(dataset$SES, na.rm = TRUE)), " +/- ",
+    sprintf("%.2f", sd(dataset$SES, na.rm = TRUE))
   )
 
   # Political
   sl$`Political Leaning (1-7) (Mean +/- SD)` <- paste0(
-    round(mean(dataset$Political_overall, na.rm = TRUE), 2), " +/- ",
-    round(sd(dataset$Political_overall, na.rm = TRUE), 2)
+    sprintf("%.2f", mean(dataset$Political_overall, na.rm = TRUE)), " +/- ",
+    sprintf("%.2f", sd(dataset$Political_overall, na.rm = TRUE))
   )
 
   # Race/Ethnicity
@@ -428,11 +428,11 @@ create_demo_summary <- function(dataset, dataset_name) {
       dplyr::select(Race) %>%
       group_by(Race) %>%
       summarize(Count = n(), .groups = "drop") %>%
-      mutate(Pct = round((Count / sum(Count)) * 100, 2))
+      mutate(Pct = sprintf("%.2f", (Count / sum(Count)) * 100))
 
     for (r in c(RACE_MAP, "Multirace", "Did not answer")) {
       row <- rs %>% filter(Race == r)
-      sl[[paste0("Race - ", r)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0%)"
+      sl[[paste0("Race - ", r)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0.00%)"
     }
   }
 
@@ -457,11 +457,11 @@ create_demo_summary <- function(dataset, dataset_name) {
       dplyr::select(Faith) %>%
       group_by(Faith) %>%
       summarize(Count = n(), .groups = "drop") %>%
-      mutate(Pct = round((Count / sum(Count)) * 100, 2))
+      mutate(Pct = sprintf("%.2f", (Count / sum(Count)) * 100))
 
     for (f in c(FAITH_MAP, "Multifaith", "Did not answer")) {
       row <- fs %>% filter(Faith == f)
-      sl[[paste0("Faith - ", f)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0%)"
+      sl[[paste0("Faith - ", f)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0.00%)"
     }
   }
 
@@ -535,10 +535,10 @@ extract_all_estimates <- function(fit, mediator_names,
     if (nrow(row_i) > 0) med_vars[i] <- row_i$lhs[1]
   }
 
-  fmt_std   <- function(x, d = 3) fmt_no_zero(x, d)
-  fmt_unstd <- function(x, d = 3) {
+  fmt_std   <- function(x, d = 2) fmt_no_zero(x, d)
+  fmt_unstd <- function(x, d = 2) {
     if (length(x) == 0 || is.na(x[1])) return("")
-    sprintf("%.3f", x[1])
+    sprintf("%.2f", x[1])
   }
 
   rows <- list()
@@ -757,10 +757,10 @@ extract_path_coefs <- function(fit, n) {
     paste(std$lhs, std$op, std$rhs)
   )]
 
-  fmt_std   <- function(x, d = 3) fmt_no_zero(x, d)
-  fmt_unstd <- function(x, d = 3) {
+  fmt_std   <- function(x, d = 2) fmt_no_zero(x, d)
+  fmt_unstd <- function(x, d = 2) {
     if (length(x) == 0 || all(is.na(x))) return("--")
-    sprintf("%.3f", x[1])
+    sprintf("%.2f", x[1])
   }
 
   get_by_label <- function(lbl) {
@@ -794,11 +794,11 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   get_coef_row <- function(coefs, ci, label, term_name) {
     data.frame(
       Parameter = term_name,
-      b = sprintf("%.3f", coefs[label, "Estimate"]),
-      SE = sprintf("%.3f", coefs[label, "Std. Error"]),
-      CI_Lower = sprintf("%.3f", ci[label, 1]),
-      CI_Upper = sprintf("%.3f", ci[label, 2]),
-      t = sprintf("%.3f", coefs[label, "t value"]),
+      b = sprintf("%.2f", coefs[label, "Estimate"]),
+      SE = sprintf("%.2f", coefs[label, "Std. Error"]),
+      CI_Lower = sprintf("%.2f", ci[label, 1]),
+      CI_Upper = sprintf("%.2f", ci[label, 2]),
+      t = sprintf("%.2f", coefs[label, "t value"]),
       p = apa_p(coefs[label, "Pr(>|t|)"], eq = FALSE),
       stringsAsFactors = FALSE
     )
@@ -824,8 +824,8 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   
   tbl_mod1 <- rbind(
     tbl_mod1,
-    data.frame(Parameter = "R²", b = sprintf("%.3f", mod_sum1$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
-    data.frame(Parameter = "Adjusted R²", b = sprintf("%.3f", mod_sum1$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
+    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum1$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
+    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum1$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
   )
   
   tbl_mod2 <- rbind(
@@ -837,8 +837,8 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   
   tbl_mod2 <- rbind(
     tbl_mod2,
-    data.frame(Parameter = "R²", b = sprintf("%.3f", mod_sum2$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
-    data.frame(Parameter = "Adjusted R²", b = sprintf("%.3f", mod_sum2$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
+    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum2$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
+    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum2$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
   )
   
   q4_tbl <- rbind(
@@ -854,7 +854,7 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   n_obs <- sum(mod_sum1$df[1:2]) + 1
   
   note_text <- sprintf(
-    "Model 1: R² = %.3f, Adj. R² = %.3f, F(%.0f, %.0f) = %.3f, p %s. Model 2: R² = %.3f, Adj. R² = %.3f, F(%.0f, %.0f) = %.3f, p %s. %s (N = %.0f).",
+    "Model 1: R² = %.2f, Adj. R² = %.2f, F(%.0f, %.0f) = %.2f, p %s. Model 2: R² = %.2f, Adj. R² = %.2f, F(%.0f, %.0f) = %.2f, p %s. %s (N = %.0f).",
     mod_sum1$r.squared, mod_sum1$adj.r.squared, f_stat1[2], f_stat1[3], f_stat1[1], apa_p(f_p1),
     mod_sum2$r.squared, mod_sum2$adj.r.squared, f_stat2[2], f_stat2[3], f_stat2[1], apa_p(f_p2),
     note_label, n_obs
