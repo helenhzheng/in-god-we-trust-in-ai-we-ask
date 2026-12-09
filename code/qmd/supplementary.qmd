@@ -31,7 +31,7 @@ Our studies were pre-registered on AsPredicted ([Study 1](https://aspredicted.or
 
 ## Variables Used in Study 1 and Study 2
 
-Three measures were revised between studies: *self-identified religiosity* was rescaled from 5-point to 7-point to match the response format of all other measures; *belief in moral objectivity* was changed from a bipolar slider (-50~+50) to a 7-point Likert scale to standardize the response format; and in *perceived authority of AI chatbots as moral advisors*, the word *accurate* was removed (i.e., "trusted authorities for giving accurate moral advice" became "trusted authorities to give moral advice") to better reflect the nature of advice-seeking. Several measures from Study 1 were not included in Study 2 to narrow the research focus and reduce respondent burden. @tbl-methods summarizes all variables used across the two pre-registered studies. 
+Three measures were revised between studies: self-identified religiosity was rescaled from 5-point to 7-point to match the response format of all other measures; belief in moral objectivity was changed from a bipolar slider (-50~+50) to a 7-point Likert scale to standardize the response format; and in perceived authority of AI chatbots as moral advisors, the word *accurate* was removed (i.e., "trusted authorities for giving accurate moral advice" became "trusted authorities to give moral advice") to better reflect the nature of advice-seeking. Several measures from Study 1 were not included in Study 2 to narrow the research focus and reduce respondent burden. @tbl-methods summarizes all variables used across the two pre-registered studies. 
 
 | Measure | Study 1 | Study 2 |
 |:---|:---|:---|
@@ -279,7 +279,7 @@ p_int_s2 <- plot_scatter_cor(s2_core, "Religiosity", "AI_Moral_Interest",
 
 ### Self-Identified Religiosity → AI Moral Frequency
 
-@tbl-rel-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for self-identified religiosity predicting Frequency of Seeking Moral Advice from AI Chatbots.
+@tbl-rel-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for self-identified religiosity predicting frequency of seeking moral advice from AI chatbots.
 
 ```{r tbl-rel-freq-regression}
 #| label: tbl-rel-freq-regression
@@ -291,7 +291,7 @@ make_study_reg_table(reg_rows_rel_freq)
 
 ### Religious Behavior Frequency → AI Moral Frequency
 
-@tbl-rbf-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Frequency of Seeking Moral Advice from AI Chatbots.
+@tbl-rbf-freq-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting frequency of seeking moral advice from AI chatbots.
 
 ```{r tbl-rbf-freq-regression}
 #| label: tbl-rbf-freq-regression
@@ -303,7 +303,7 @@ make_study_reg_table(reg_rows_rbf_freq)
 
 ### Self-Identified Religiosity → AI Moral Interest
 
-@tbl-rel-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for self-identified religiosity predicting Interest in Seeking Moral Advice from AI Chatbots.
+@tbl-rel-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for self-identified religiosity predicting interest in seeking moral advice from AI chatbots.
 
 ```{r tbl-rel-int-regression}
 #| label: tbl-rel-int-regression
@@ -315,7 +315,7 @@ make_study_reg_table(reg_rows_rel_int)
 
 ### Religious Behavior Frequency → AI Moral Interest
 
-@tbl-rbf-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting Interest in Seeking Moral Advice from AI Chatbots.
+@tbl-rbf-int-regression presents both simple linear regression models (without demographic covariates) and multiple linear regression models for religious behavior frequency predicting interest in seeking moral advice from AI chatbots.
 
 ```{r tbl-rbf-int-regression}
 #| label: tbl-rbf-int-regression
