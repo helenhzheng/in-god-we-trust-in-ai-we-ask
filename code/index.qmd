@@ -11,8 +11,8 @@ As AI chatbots begin to offer moral guidance, questions arise about how they int
 
 -   [Introduction](qmd/introduction.qmd) — Literature review and study overview
 -   [Method](qmd/methods.qmd) — Materials and Procedure
--   [Q1: Self-Reported Religiosity](qmd/question1.qmd) — Does self-reported religiosity predict AI moral advice seeking?
--   [Q2: Religious Behavior Score](qmd/question2.qmd) — Does Religious Behavior Score predict AI moral advice frequency?
+-   [Q1: Self-Identified Religiosity](qmd/question1.qmd) — Does self-identified religiosity predict AI moral advice seeking?
+-   [Q2: Religious Behavior Frequency](qmd/question2.qmd) — Does religious behavior frequency predict AI moral advice frequency?
 -   [Q3: Mediation](qmd/question3.qmd) — What Statistically Accounts for the Relationship Between Religiosity and the Frequency of Seeking Moral Advice from AI Chatbots?
 -   [Q4: Moderation](qmd/question4.qmd) — Does Access to Sources of Moral Advice Moderate the Relationship between Religiosity and Seeking Moral Advice from AI Chatbots?
 -   [Discussion](qmd/discussion.qmd) — General discussion, Implication and Limitation

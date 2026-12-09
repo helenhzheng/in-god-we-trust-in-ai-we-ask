@@ -105,7 +105,7 @@ make_cor_flextable <- function(df) {
 # --- Build standard correlation summary data frame ---
 build_cor_table <- function(cor_rs_s1, cor_rs_s2, cor_rel_s1, cor_rel_s2, s1_data, s2_data) {
   data.frame(
-    Predictor = c("Self-Reported Religiosity", "Self-Reported Religiosity", "Religious Behavior Score", "Religious Behavior Score"),
+    Predictor = c("Self-Identified Religiosity", "Self-Identified Religiosity", "Religious Behavior Frequency", "Religious Behavior Frequency"),
     Study = c("Study 1", "Study 2", "Study 1", "Study 2"),
     N     = c(nrow(s1_data), nrow(s2_data), nrow(s1_data), nrow(s2_data)),
     r     = fmt_no_zero(c(cor_rel_s1$estimate, cor_rel_s2$estimate,

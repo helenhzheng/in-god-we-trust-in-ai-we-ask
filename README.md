@@ -24,8 +24,8 @@ All codebase source files, Quarto documents, R analysis modules, and datasets ar
   - `qmd/` — Modular Quarto manuscript section files:
     - `introduction.qmd` — Literature review and study overview
     - `methods.qmd` — Materials, measures, and procedure
-    - `question1.qmd` — Q1: Does Self-Reported Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?
-    - `question2.qmd` — Q2: Does Behavioral Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?
+    - `question1.qmd` — Q1: Does Self-Identified Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?
+    - `question2.qmd` — Q2: Does Religious Behavior Frequency Predict Frequency of Seeking Moral Advice from AI Chatbots?
     - `question3.qmd` — Q3: What Explains the Relationship Between Religiosity and the Frequency of Seeking Moral Advice from AI Chatbots? (Exploratory Indirect Associations)
     - `question4.qmd` — Q4: Does Access to Sources of Moral Advice Moderate the Relationship between Religiosity and Seeking Moral Advice from AI Chatbots? 
     - `discussion.qmd` — General discussion, implications, and limitations

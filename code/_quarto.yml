@@ -24,9 +24,9 @@ website:
       - href: qmd/methods.qmd
         text: Methods
       - href: qmd/question1.qmd
-        text: "Question 1 — Does Self-Reported Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?"
+        text: "Question 1 — Does Self-Identified Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?"
       - href: qmd/question2.qmd
-        text: "Question 2 — Does Behavioral Religiosity Predict Frequency of Seeking Moral Advice from AI Chatbots?"
+        text: "Question 2 — Does Religious Behavior Frequency Predict Frequency of Seeking Moral Advice from AI Chatbots?"
       - href: qmd/question3.qmd
         text: "Question 3 — What Explains the Relationship Between Religiosity and the Frequency of Seeking Moral Advice from AI Chatbots? (Exploratory Indirect Associations)"
       - href: qmd/question4.qmd

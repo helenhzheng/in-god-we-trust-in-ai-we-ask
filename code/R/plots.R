@@ -75,7 +75,7 @@ get_edge_coefs <- function(fit) {
 # --- ggplot2 parallel mediation path diagram (3-color, coef labels) ---
 # predictor_label / outcome_label: display names for the X and Y nodes
 make_path_diagram <- function(mediator_labels, coefs,
-                              predictor_label = "Religious\nBehavior Score",
+                              predictor_label = "Religious Behavior\nFrequency",
                               outcome_label = "Frequency of Seeking\nMoral Advice from\nAI Chatbots") {
   # Auto-wrap long mediator labels to fit inside node boxes
   mediator_labels <- sapply(mediator_labels, function(s) {
@@ -200,7 +200,7 @@ make_path_diagram <- function(mediator_labels, coefs,
 # mod_label    : legend title for the moderator
 make_mod_plot <- function(model, moderator_var, mod_vals, mod_label,
                           x_var = "R_Score",
-                          x_label = "Religious Behavior Score",
+                          x_label = "Religious Behavior Frequency",
                           y_label = "Frequency of Seeking Moral Advice from AI Chatbots",
                           x_limits = c(1, 7),
                           y_limits = c(1, 7)) {

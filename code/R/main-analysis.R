@@ -221,49 +221,49 @@ if (is_cache_valid(cache_file, analysis_deps, BOOTSTRAP_SIMS)) {
   estimates_parallel_rel_freq_s1 <- extract_all_estimates(
     parallel_rel_freq_s1,
     mediator_names = rep_mediators_rel_freq_s1$names,
-    predictor_name = "Self-Reported Religiosity", outcome_name = "AI Moral Frequency"
+    predictor_name = "Self-Identified Religiosity", outcome_name = "AI Moral Frequency"
   )
 
   estimates_parallel_rel_freq_s2 <- extract_all_estimates(
     parallel_rel_freq_s2,
     mediator_names = rep_mediators_rel_freq_s2$names,
-    predictor_name = "Self-Reported Religiosity", outcome_name = "AI Moral Frequency"
+    predictor_name = "Self-Identified Religiosity", outcome_name = "AI Moral Frequency"
   )
 
   estimates_parallel_rs_freq_s1 <- extract_all_estimates(
     parallel_rs_freq_s1,
     mediator_names = rep_mediators_rs_freq_s1$names,
-    predictor_name = "Religious Behavior Score", outcome_name = "AI Moral Frequency"
+    predictor_name = "Religious Behavior Frequency", outcome_name = "AI Moral Frequency"
   )
 
   estimates_parallel_rs_freq_s2 <- extract_all_estimates(
     parallel_rs_freq_s2,
     mediator_names = rep_mediators_rs_freq_s2$names,
-    predictor_name = "Religious Behavior Score", outcome_name = "AI Moral Frequency"
+    predictor_name = "Religious Behavior Frequency", outcome_name = "AI Moral Frequency"
   )
 
   estimates_parallel_rel_int_s1 <- extract_all_estimates(
     parallel_rel_int_s1,
     mediator_names = rep_mediators_rel_int_s1$names,
-    predictor_name = "Self-Reported Religiosity", outcome_name = "AI Moral Interest"
+    predictor_name = "Self-Identified Religiosity", outcome_name = "AI Moral Interest"
   )
 
   estimates_parallel_rel_int_s2 <- extract_all_estimates(
     parallel_rel_int_s2,
     mediator_names = rep_mediators_rel_int_s2$names,
-    predictor_name = "Self-Reported Religiosity", outcome_name = "AI Moral Interest"
+    predictor_name = "Self-Identified Religiosity", outcome_name = "AI Moral Interest"
   )
 
   estimates_parallel_rs_int_s1 <- extract_all_estimates(
     parallel_rs_int_s1,
     mediator_names = rep_mediators_rs_int_s1$names,
-    predictor_name = "Religious Behavior Score", outcome_name = "AI Moral Interest"
+    predictor_name = "Religious Behavior Frequency", outcome_name = "AI Moral Interest"
   )
 
   estimates_parallel_rs_int_s2 <- extract_all_estimates(
     parallel_rs_int_s2,
     mediator_names = rep_mediators_rs_int_s2$names,
-    predictor_name = "Religious Behavior Score", outcome_name = "AI Moral Interest"
+    predictor_name = "Religious Behavior Frequency", outcome_name = "AI Moral Interest"
   )
 
   # Pre-computed model summary statistics for parallel SEM in-text prose

@@ -207,8 +207,8 @@ S1_CORE_NAMES <- c(
   "Belief in Moral Objectivity",
   "Perceived Valence of AI Chatbots as Moral Advisors",
   "Perceived Authority of AI Chatbots as Moral Advisors",
-  "Self-Reported Religiosity",
-  "Religious Behavior Score",
+  "Self-Identified Religiosity",
+  "Religious Behavior Frequency",
   "Age", "Education", "Income", "Socioeconomic Status", "Political Orientation"
 )
 
@@ -284,8 +284,8 @@ S2_CORE_NAMES <- c(
   "Self-Reflective Tendencies",
   "Deference to Authority (MFQ-2)",
   "Deference to Authority (MAC-Q)",
-  "Self-Reported Religiosity",
-  "Religious Behavior Score",
+  "Self-Identified Religiosity",
+  "Religious Behavior Frequency",
   "Age", "Education", "Political Orientation",
   "Socioeconomic Status", "Income"
 )
