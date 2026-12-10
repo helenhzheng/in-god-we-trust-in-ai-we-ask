@@ -63,6 +63,29 @@ fmt_cor_apa <- function(cor_test, power_val = NULL) {
   res
 }
 
+# --- Williams's t test for two dependent correlations sharing one variable ---
+# Compares cor(outcome, x1) with cor(outcome, x2) within one sample.
+compare_dep_cor <- function(data, outcome, x1, x2) {
+  d <- data[stats::complete.cases(data[, c(outcome, x1, x2)]), ]
+  n <- nrow(d)
+  r1 <- stats::cor(d[[outcome]], d[[x1]])
+  r2 <- stats::cor(d[[outcome]], d[[x2]])
+  r12 <- stats::cor(d[[x1]], d[[x2]])
+  res <- psych::r.test(n = n, r12 = r1, r13 = r2, r23 = r12)
+  list(r1 = r1, r2 = r2, r_predictors = r12, t = unname(res$t), df = n - 3, p = unname(res$p), n = n)
+}
+
+# --- Format a dependent-correlation comparison for inline APA text ---
+fmt_dep_cor_apa <- function(x,
+                            label1 = "religious behavior frequency",
+                            label2 = "self-identified religiosity") {
+  paste0(
+    "$r_{\\text{", label1, "}} = ", fmt_no_zero(x$r1, 2), "$ vs. ",
+    "$r_{\\text{", label2, "}} = ", fmt_no_zero(x$r2, 2), "$",
+    ", *t* (", x$df, ") = ", sprintf("%.2f", x$t), ", *p* ", apa_p(x$p)
+  )
+}
+
 # --- Format individual mediation indirect effect for inline text ---
 fmt_ind_raw <- function(df, mediator_name, include_ci = TRUE) {
   row <- df[df$Mediator == mediator_name, ]

@@ -66,6 +66,13 @@ if (is_cache_valid(cache_file, analysis_deps, BOOTSTRAP_SIMS)) {
   correlation_rbf_int_s1 <- cor.test(s1_core$Rel_Behavior_Freq, s1_core$AI_Moral_Interest)
   correlation_rbf_int_s2 <- cor.test(s2_core$Rel_Behavior_Freq, s2_core$AI_Moral_Interest)
 
+  # Difference between the two religiosity correlations with each outcome
+  # (Williams's t test for dependent correlations; first = religious behavior frequency)
+  depcor_freq_s1 <- compare_dep_cor(s1_core, "AI_Moral_Frequency", "Rel_Behavior_Freq", "Religiosity")
+  depcor_freq_s2 <- compare_dep_cor(s2_core, "AI_Moral_Frequency", "Rel_Behavior_Freq", "Religiosity")
+  depcor_int_s1 <- compare_dep_cor(s1_core, "AI_Moral_Interest", "Rel_Behavior_Freq", "Religiosity")
+  depcor_int_s2 <- compare_dep_cor(s2_core, "AI_Moral_Interest", "Rel_Behavior_Freq", "Religiosity")
+
   # Pre-computed correlation summary data frames for tables
   table_correlation_freq <- build_cor_table(
     correlation_rbf_freq_s1, correlation_rbf_freq_s2,

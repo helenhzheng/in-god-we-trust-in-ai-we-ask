@@ -236,7 +236,7 @@ p_freq_rel_s2 <- plot_scatter_cor(s2_core, "Religiosity", "AI_Moral_Frequency",
 
 ### Predictor → AI Moral Interest
 
-@tbl-supp-int-correlation and @fig-supp-int-scatter present the correlation analyses between the religiosity predictors (self-identified religiosity and religious behavior frequency) and the interest in seeking moral advice from AI chatbots across Study 1 and Study 2.
+@tbl-supp-int-correlation and @fig-supp-int-scatter present the correlation analyses between the religiosity predictors (self-identified religiosity and religious behavior frequency) and the interest in seeking moral advice from AI chatbots across Study 1 and Study 2. Using Williams's *t* test for dependent correlations, religious behavior frequency was more strongly correlated with interest in seeking moral advice from AI chatbots than self-identified religiosity was in Study 1 (`r fmt_dep_cor_apa(depcor_int_s1)`), whereas the two correlations did not differ significantly in Study 2 (`r fmt_dep_cor_apa(depcor_int_s2)`).
 
 ```{r tbl-supp-int-correlation}
 #| label: tbl-supp-int-correlation
