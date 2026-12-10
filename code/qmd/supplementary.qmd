@@ -286,7 +286,11 @@ p_int_s2 <- plot_scatter_cor(s2_core, "Religiosity", "AI_Moral_Interest",
 #| tbl-cap: "Self-Identified Religiosity Predicting Frequency of Seeking Moral Advice from AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rel_freq)
+make_model_reg_table(
+  regression_rel_freq_s1_simple, regression_rel_freq_s1,
+  regression_rel_freq_s2_simple, regression_rel_freq_s2,
+  predictor = "Religiosity", predictor_label = "Self-identified religiosity"
+)
 ```
 
 ### Religious Behavior Frequency → AI Moral Frequency
@@ -298,7 +302,11 @@ make_study_reg_table(reg_rows_rel_freq)
 #| tbl-cap: "Religious Behavior Frequency Predicting Frequency of Seeking Moral Advice from AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rbf_freq)
+make_model_reg_table(
+  regression_rbf_freq_s1_simple, regression_rbf_freq_s1,
+  regression_rbf_freq_s2_simple, regression_rbf_freq_s2,
+  predictor = "Rel_Behavior_Freq", predictor_label = "Religious behavior frequency"
+)
 ```
 
 ### Self-Identified Religiosity → AI Moral Interest
@@ -310,7 +318,11 @@ make_study_reg_table(reg_rows_rbf_freq)
 #| tbl-cap: "Self-Identified Religiosity Predicting Interest in Seeking Moral Advice From AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rel_int)
+make_model_reg_table(
+  regression_rel_int_s1_simple, regression_rel_int_s1,
+  regression_rel_int_s2_simple, regression_rel_int_s2,
+  predictor = "Religiosity", predictor_label = "Self-identified religiosity"
+)
 ```
 
 ### Religious Behavior Frequency → AI Moral Interest
@@ -322,7 +334,11 @@ make_study_reg_table(reg_rows_rel_int)
 #| tbl-cap: "Religious Behavior Frequency Predicting Interest in Seeking Moral Advice from AI Chatbots"
 #| apa-note: "All regression coefficients are standardized. Model 1 = simple regression. Model 2 = multiple regression controlling for age, education, income, SES, and political orientation."
 
-make_study_reg_table(reg_rows_rbf_int)
+make_model_reg_table(
+  regression_rbf_int_s1_simple, regression_rbf_int_s1,
+  regression_rbf_int_s2_simple, regression_rbf_int_s2,
+  predictor = "Rel_Behavior_Freq", predictor_label = "Religious behavior frequency"
+)
 ```
 
 ## Mediation Analyses
@@ -482,7 +498,7 @@ make_path_diagram(
 ```{r tbl-rel-freq-s1-parallel}
 #| label: tbl-rel-freq-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Self-Identified Religiosity → AI Moral Frequency)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rel_freq_s1)
 ```
@@ -503,7 +519,7 @@ make_path_diagram(
 ```{r tbl-rel-freq-s2-parallel}
 #| label: tbl-rel-freq-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Self-Identified Religiosity → AI Moral Frequency)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rel_freq_s2)
 ```
@@ -528,7 +544,7 @@ make_path_diagram(
 ```{r tbl-rbf-freq-s1-parallel}
 #| label: tbl-rbf-freq-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Frequency)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rbf_freq_s1)
 ```
@@ -549,7 +565,7 @@ make_path_diagram(
 ```{r tbl-rbf-freq-s2-parallel}
 #| label: tbl-rbf-freq-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Frequency)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rbf_freq_s2)
 ```
@@ -574,7 +590,7 @@ make_path_diagram(
 ```{r tbl-rel-int-s1-parallel}
 #| label: tbl-rel-int-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Self-Identified Religiosity → AI Moral Interest)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rel_int_s1)
 ```
@@ -595,7 +611,7 @@ make_path_diagram(
 ```{r tbl-rel-int-s2-parallel}
 #| label: tbl-rel-int-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Self-Identified Religiosity → AI Moral Interest)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rel_int_s2)
 ```
@@ -620,7 +636,7 @@ make_path_diagram(
 ```{r tbl-rbf-int-s1-parallel}
 #| label: tbl-rbf-int-s1-parallel
 #| tbl-cap: "Study 1: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Interest)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rbf_int_s1)
 ```
@@ -641,7 +657,7 @@ make_path_diagram(
 ```{r tbl-rbf-int-s2-parallel}
 #| label: tbl-rbf-int-s2-parallel
 #| tbl-cap: "Study 2: Parameter Estimates — Parallel Mediation (Religious Behavior Frequency → AI Moral Interest)"
-#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI LL/UL = lower and upper bounds of the percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
+#| apa-note: "Columns: Path = model relationship; b = unstandardized coefficient; β = standardized coefficient; SE = standard error; 95% CI = percentile bootstrap 95% confidence interval for the unstandardized coefficient (b); p = p-value. Row types: Predictor → Mediator rows are a paths; Mediator → Outcome rows are b paths; the direct row is the c′ path (predictor → outcome controlling for mediators); rows with ~~ are residual covariances between mediators; Indirect via rows are specific indirect effects (a × b); Total indirect effect is the sum of all specific indirect effects."
 
 fmt_all_estimates_table(estimates_parallel_rbf_int_s2)
 ```

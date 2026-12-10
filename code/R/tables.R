@@ -9,6 +9,15 @@
 # spanner: named integer vector passed to flextable::add_header_row()
 #   names  = spanner label ("" for a blank cell)
 #   values = number of columns that spanner covers (left-to-right)
+# --- Combine lower and upper confidence limits into one "[LL, UL]" cell ---
+# Blank or missing limits give a blank cell.
+fmt_ci <- function(ll, ul) {
+  ll <- as.character(ll)
+  ul <- as.character(ul)
+  empty <- is.na(ll) | is.na(ul) | ll %in% c("", "--") | ul %in% c("", "--")
+  ifelse(empty, "", paste0("[", ll, ", ", ul, "]"))
+}
+
 make_apa_flextable <- function(df, col_names = NULL, spanner = NULL) {
   ft <- flextable::flextable(df)
 
@@ -60,6 +69,18 @@ make_apa_flextable <- function(df, col_names = NULL, spanner = NULL) {
     part = "body",
     border = officer::fp_border(width = 1.5)
   )
+
+  # Underline each labelled spanner so its columns read as one group
+  if (!is.null(spanner)) {
+    ends <- cumsum(unname(spanner))
+    starts <- ends - unname(spanner) + 1
+    for (k in which(trimws(names(spanner)) != "")) {
+      ft <- flextable::hline(
+        ft, i = 1, j = starts[k]:ends[k], part = "header",
+        border = officer::fp_border(width = 0.75)
+      )
+    }
+  }
 
   # Stretch to full page width
   ft <- flextable::set_table_properties(ft, layout = "autofit", width = 1)
@@ -126,19 +147,80 @@ build_cor_table <- function(cor_rbf_s1, cor_rbf_s2, cor_rel_s1, cor_rel_s2, s1_d
 #             apa_lm_summary() calls.
 # study_names: character vector of row labels (default: names(rows_list)).
 make_study_reg_table <- function(rows_list, study_names = names(rows_list)) {
+  m <- do.call(rbind, rows_list)
   reg_df <- data.frame(
     Study = study_names,
-    do.call(rbind, rows_list),
-    stringsAsFactors = FALSE
+    m1_b = m[, 1], m1_se = m[, 2], m1_ci = fmt_ci(m[, 3], m[, 4]), m1_p = m[, 5],
+    m2_b = m[, 6], m2_se = m[, 7], m2_ci = fmt_ci(m[, 8], m[, 9]), m2_p = m[, 10],
+    stringsAsFactors = FALSE, row.names = NULL
   )
 
   sub_hdr <- c(
-    "Study", "\u03b2", "SE", "95% CI LL", "95% CI UL", "p",
-    "\u03b2", "SE", "95% CI LL", "95% CI UL", "p"
+    "Study", "\u03b2", "SE", "95% CI", "p",
+    "\u03b2", "SE", "95% CI", "p"
   )
-  spanner <- c(" " = 1, "Model 1" = 5, "Model 2" = 5)
+  spanner <- c(" " = 1, "Model 1" = 4, "Model 2" = 4)
 
   make_apa_flextable(reg_df, col_names = sub_hdr, spanner = spanner)
+}
+
+
+# --- Regression table with full Model 2: predictors as rows, studies side by side ---
+# Model 1 = simple regression; Model 2 = multiple regression with covariates.
+# Every coefficient of each model is shown (standardized), plus R-squared.
+make_model_reg_table <- function(m1_s1, m2_s1, m1_s2, m2_s2,
+                                 predictor, predictor_label,
+                                 covariate_labels = c(
+                                   Age = "Age", Education = "Education", Income = "Income",
+                                   SES = "SES", Political = "Political orientation"
+                                 )) {
+  blank <- c(Estimate = "", SE = "", CI = "", p = "")
+  coef_cells <- function(m, tm) {
+    s <- apa_lm_summary(m, tm)
+    c(Estimate = unname(s["Estimate"]), SE = unname(s["SE"]),
+      CI = fmt_ci(s["LL"], s["UL"]), p = unname(s["p"]))
+  }
+  term_labels <- c(stats::setNames(predictor_label, predictor), covariate_labels)
+
+  coef_rows <- function(ms1, ms2) {
+    terms <- setdiff(names(stats::coef(ms1)), "(Intercept)")
+    stopifnot(identical(sort(terms), sort(setdiff(names(stats::coef(ms2)), "(Intercept)"))))
+    terms <- c(intersect(names(term_labels), terms), setdiff(terms, names(term_labels)))
+    do.call(rbind, lapply(terms, function(tm) {
+      lab <- if (tm %in% names(term_labels)) term_labels[[tm]] else tm
+      c(Predictor = lab, coef_cells(ms1, tm), coef_cells(ms2, tm))
+    }))
+  }
+  r2_row <- function(ms1, ms2) {
+    r2 <- function(m) fmt_no_zero(summary(m)$r.squared, 2)
+    c(Predictor = "R\u00b2", replace(blank, "Estimate", r2(ms1)), replace(blank, "Estimate", r2(ms2)))
+  }
+  header_row <- function(label) c(Predictor = label, blank, blank)
+
+  mat <- rbind(
+    header_row("Model 1"), coef_rows(m1_s1, m1_s2), r2_row(m1_s1, m1_s2),
+    header_row("Model 2"), coef_rows(m2_s1, m2_s2), r2_row(m2_s1, m2_s2)
+  )
+  reg_df <- as.data.frame(mat, stringsAsFactors = FALSE)
+  names(reg_df) <- c("Predictor", paste0(rep(c("s1_", "s2_"), each = 4), c("b", "se", "ci", "p")))
+  rownames(reg_df) <- NULL
+
+  sub_hdr <- c(
+    "Predictor", "\u03b2", "SE", "95% CI", "p",
+    "\u03b2", "SE", "95% CI", "p"
+  )
+  spanner <- c(" " = 1, "Study 1" = 4, "Study 2" = 4)
+  ft <- make_apa_flextable(reg_df, col_names = sub_hdr, spanner = spanner)
+
+  is_header <- reg_df$Predictor %in% c("Model 1", "Model 2")
+  is_r2 <- reg_df$Predictor == "R\u00b2"
+  ft <- flextable::bold(ft, i = which(is_header), j = 1, part = "body")
+  ft <- flextable::padding(ft, i = which(!is_header), j = 1, padding.left = 12, part = "body")
+  ft <- flextable::compose(
+    ft, i = which(is_r2), j = 1, part = "body",
+    value = flextable::as_paragraph(flextable::as_i("R"), flextable::as_sup("2"))
+  )
+  ft
 }
 
 
@@ -190,14 +272,21 @@ regression_table <- function(
     Mediator = rownames(results), results,
     row.names = NULL, stringsAsFactors = FALSE
   )
+  results$Model1_CI <- fmt_ci(results$Model1_LL, results$Model1_UL)
+  results$Model2_CI <- fmt_ci(results$Model2_LL, results$Model2_UL)
+  results <- results[, c(
+    "Mediator",
+    "Model1_Estimate", "Model1_SE", "Model1_CI", "Model1_p", "Model1_sig",
+    "Model2_Estimate", "Model2_SE", "Model2_CI", "Model2_p", "Model2_sig"
+  )]
 
   sub_hdr <- c(
     "Mediator", 
-    "\u03b2", "SE", "95% CI LL", "95% CI UL", "p", "Sig (Corrected)",
-    "\u03b2", "SE", "95% CI LL", "95% CI UL", "p", "Sig (Corrected)"
+    "\u03b2", "SE", "95% CI", "p", "Sig (Corrected)",
+    "\u03b2", "SE", "95% CI", "p", "Sig (Corrected)"
   )
 
-  spanner <- c(" " = 1, "Model 1" = 6, "Model 2" = 6)
+  spanner <- c(" " = 1, "Model 1" = 5, "Model 2" = 5)
 
   make_apa_flextable(results, col_names = sub_hdr, spanner = spanner)
 }
@@ -292,8 +381,7 @@ mediation_table_from_results <- function(results_df, selected_mediators = NULL) 
     path_a      = paste0(fmt_no_zero(results_df$path_a, 2),   add_stars(results_df$path_a_p)),
     path_b      = paste0(fmt_no_zero(results_df$path_b, 2),   add_stars(results_df$path_b_p)),
     indirect_ab = paste0(fmt_no_zero(results_df$indirect_ab, 2), add_stars(results_df$indirect_ab_p)),
-    LL          = fmt_no_zero(results_df$LL, 2),
-    UL          = fmt_no_zero(results_df$UL, 2),
+    CI          = fmt_ci(fmt_no_zero(results_df$LL, 2), fmt_no_zero(results_df$UL, 2)),
     direct_c    = paste0(fmt_no_zero(results_df$direct_c, 2), add_stars(results_df$direct_c_p)),
     prop.med    = sprintf("%.2f%%", results_df$prop.med),
     stringsAsFactors = FALSE
@@ -302,13 +390,13 @@ mediation_table_from_results <- function(results_df, selected_mediators = NULL) 
   sub_hdr <- c(
     "Mediators",
     "X -> M", "M -> Y\n(given X)",
-    "Effect", "95% CI LL", "95% CI UL",
+    "Effect", "95% CI",
     "X -> Y\n(given M)", "Proportion\nMediated"
   )
 
   spanner <- c(
     " " = 1, "Path a" = 1, "Path b" = 1,
-    "Indirect (ab)" = 3, "Direct c'" = 1, "Full Model" = 1
+    "Indirect (ab)" = 2, "Direct c'" = 1, "Full Model" = 1
   )
 
   if (!is.null(selected_mediators)) {
@@ -657,8 +745,12 @@ extract_all_estimates <- function(fit, mediator_names,
 
 # ── Format extract_all_estimates() output as an APA flextable ─────────────────
 fmt_all_estimates_table <- function(est_df) {
-  out <- est_df[, c("Path", "b", "beta", "SE", "CI_Lower", "CI_Upper", "p")]
-  names(out) <- c("Path", "b", "\u03b2", "SE", "95% CI LL", "95% CI UL", "p")
+  out <- data.frame(
+    Path = est_df$Path, b = est_df$b, beta = est_df$beta, SE = est_df$SE,
+    CI = fmt_ci(est_df$CI_Lower, est_df$CI_Upper), p = est_df$p,
+    stringsAsFactors = FALSE
+  )
+  names(out) <- c("Path", "b", "\u03b2", "SE", "95% CI", "p")
 
   flextable::flextable(out) |>
     flextable::compose(
@@ -674,7 +766,7 @@ fmt_all_estimates_table <- function(est_df) {
       value = flextable::as_paragraph(flextable::as_i("p"))
     ) |>
     flextable::align(j = 1, part = "body", align = "left") |>
-    flextable::align(j = 2:7, part = "body", align = "center") |>
+    flextable::align(j = 2:6, part = "body", align = "center") |>
     flextable::align(part = "header", align = "center") |>
     flextable::border_remove() |>
     flextable::hline_top(
@@ -796,8 +888,7 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
       Parameter = term_name,
       b = sprintf("%.2f", coefs[label, "Estimate"]),
       SE = sprintf("%.2f", coefs[label, "Std. Error"]),
-      CI_Lower = sprintf("%.2f", ci[label, 1]),
-      CI_Upper = sprintf("%.2f", ci[label, 2]),
+      CI = fmt_ci(sprintf("%.2f", ci[label, 1]), sprintf("%.2f", ci[label, 2])),
       t = sprintf("%.2f", coefs[label, "t value"]),
       p = apa_p(coefs[label, "Pr(>|t|)"], eq = FALSE),
       stringsAsFactors = FALSE
@@ -824,8 +915,8 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   
   tbl_mod1 <- rbind(
     tbl_mod1,
-    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum1$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
-    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum1$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
+    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum1$r.squared), SE = "", CI = "", t = "", p = "", stringsAsFactors = FALSE),
+    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum1$adj.r.squared), SE = "", CI = "", t = "", p = "", stringsAsFactors = FALSE)
   )
   
   tbl_mod2 <- rbind(
@@ -837,8 +928,8 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
   
   tbl_mod2 <- rbind(
     tbl_mod2,
-    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum2$r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE),
-    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum2$adj.r.squared), SE = "", CI_Lower = "", CI_Upper = "", t = "", p = "", stringsAsFactors = FALSE)
+    data.frame(Parameter = "R²", b = sprintf("%.2f", mod_sum2$r.squared), SE = "", CI = "", t = "", p = "", stringsAsFactors = FALSE),
+    data.frame(Parameter = "Adjusted R²", b = sprintf("%.2f", mod_sum2$adj.r.squared), SE = "", CI = "", t = "", p = "", stringsAsFactors = FALSE)
   )
   
   q4_tbl <- rbind(
@@ -864,12 +955,11 @@ make_moderation_table <- function(mod1, mod2, pred_name, mod1_name, mod2_name, n
     flextable::as_flextable() |>
     flextable::compose(j = "b", part = "header", value = flextable::as_paragraph(flextable::as_i("b"))) |>
     flextable::compose(j = "SE", part = "header", value = flextable::as_paragraph(flextable::as_i("SE"))) |>
-    flextable::compose(j = "CI_Lower", part = "header", value = flextable::as_paragraph("95% CI LL")) |>
-    flextable::compose(j = "CI_Upper", part = "header", value = flextable::as_paragraph("95% CI UL")) |>
+    flextable::compose(j = "CI", part = "header", value = flextable::as_paragraph("95% CI")) |>
     flextable::compose(j = "t", part = "header", value = flextable::as_paragraph(flextable::as_i("t"))) |>
     flextable::compose(j = "p", part = "header", value = flextable::as_paragraph(flextable::as_i("p"))) |>
     flextable::align(j = 1, part = "body", align = "left") |>
-    flextable::align(j = 2:7, part = "body", align = "center") |>
+    flextable::align(j = 2:6, part = "body", align = "center") |>
     flextable::align(part = "header", align = "center") |>
     flextable::border_remove() |>
     flextable::hline_top(part = "header", border = officer::fp_border(width = 1.5)) |>
