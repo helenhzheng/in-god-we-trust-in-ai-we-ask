@@ -199,6 +199,23 @@ s1_moral_interest <- Study1[, c(75:92)] %>%
   mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
   setNames(SOURCES)
 
+# General (non-moral) advice seeking: collected in Study 1 with the same 18 sources and left out of the analyses.
+# Used only for the correlations quoted in the pre-registration deviations table of the supplement.
+s1_general_freq <- Study1[, c(14:31)] %>%
+  mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
+  setNames(SOURCES)
+
+s1_general_interest <- Study1[, c(34:51)] %>%
+  mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
+  setNames(SOURCES)
+
+s1_general <- data.frame(
+  AI_Frequency = s1_general_freq$`Chatbots/AI Assistants`,
+  AI_Interest = s1_general_interest$`Chatbots/AI Assistants`,
+  Frequency = rowMeans(s1_general_freq[, setdiff(SOURCES, EXCLUDED_SOURCES)], na.rm = TRUE),
+  Interest = rowMeans(s1_general_interest[, setdiff(SOURCES, EXCLUDED_SOURCES)], na.rm = TRUE)
+)
+
 # Items behind each multi-item score, with reverse-keyed items already recoded.
 # The scores in s1_core and the reliabilities are both computed from this list.
 s1_items <- list(
