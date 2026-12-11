@@ -31,44 +31,44 @@ Our studies were pre-registered on AsPredicted ([Study 1](https://aspredicted.or
 
 ## Variables Used in Study 1 and Study 2
 
-Three measures were revised between studies: self-identified religiosity was rescaled from 5-point to 7-point to match the response format of all other measures; belief in moral objectivity was changed from a bipolar slider (-50~+50) to a 7-point Likert scale to standardize the response format; and in perceived authority of AI chatbots as moral advisors, the word *accurate* was removed (i.e., "trusted authorities for giving accurate moral advice" became "trusted authorities to give moral advice") to better reflect the nature of advice-seeking. Several measures from Study 1 were not included in Study 2 to narrow the research focus and reduce respondent burden. @tbl-methods summarizes all variables used across the two pre-registered studies. 
+Three measures were revised between studies: self-identified religiosity was rescaled from 5-point to 7-point to match the response format of all other measures; belief in moral objectivity was changed from a bipolar slider (-50~+50) to a 7-point Likert scale to standardize the response format; and in perceived authority of AI chatbots as moral advisors, the word *accurate* was removed (i.e., "trusted authorities for giving accurate moral advice" became "trusted authorities to give moral advice") to better reflect the nature of advice-seeking. Several measures from Study 1 were not included in Study 2 to narrow the research focus and reduce respondent burden. @tbl-methods gives the source or wording, number of items, response scale, and reliability of every measure used across the two pre-registered studies. 
 
-| Measure | Study 1 | Study 2 |
-|:---|:---|:---|
-| **Predictors** | | |
-| Self-Identified Religiosity | "To what extent do you consider yourself to be religious?" (1=*not at all*, 5=*very*) | "To what extent do you consider yourself to be religious?" (1=*not at all*, 7=*extremely*)  |
-| Religious Behavior Frequency | Average of "How often do you attend religious services/ pray?" (1=*never*, 7=*once a day or more*) | Same as Study 1 |
-| **Outcomes** | | |
-| Frequency of Seeking Moral Advice from AI Chatbots | "How often do you seek moral advice from an AI chatbot?" (1=*never*, 7=*once a day or more*) | Same as Study 1 |
-| Interest in Seeking Moral Advice from AI Chatbots† | "How interested are you in seeking moral advice from an AI chatbot?" (1=*not at all*, 7=*extremely*) | Same as Study 1 |
-| **Mediators** | | |
-| *(a) Moral consultation disposition* | | |
-| Frequency of Seeking Moral Advice | Average frequency of seeking moral advice from 13 non-AI, non-religious sources (1=*never*, 7=*once a day or more*)  | Same as Study 1 |
-| Interest in Seeking Moral Advice | Average interest in seeking moral advice from 13 non-AI, non-religious sources (1=*not at all*, 7=*extremely*)  | Same as Study 1 |
-| *(b) Epistemic humility* | | |
-| Open-Mindedness on Moral Issues | Moral Curiosity Scale [@hartman2022] | Same as Study 1 |
-| General Open-Mindedness | Curiosity and Exploration Inventory-II [@kashdan2009] | — |
-| Intellectual Humility (MMIH) | Multidimensional Intellectual Humility Scale [@alfano2017] | — |
-| Intellectual Humility (CIHS) | Comprehensive Intellectual Humility Scale [@krumrei-mancuso2016] | — |
-| *(c) Moral objectivism* | | |
-| Belief in Moral Objectivity | "To what extent do you believe that morality is objective or relative?" (slider: −50=*entirely relative* to +50=*entirely objective*) | "Do you believe that, in general, the answers to moral questions are objectively right or wrong, or they are based on people's subjective opinions and preferences?" (1=*definitely subjective*, 7=*definitely objective*) |
-| *(d) Positive perception of AI chatbots* | | |
-| Perceived Authority of AI Chatbots | "Chatbots/AI assistants are trusted authorities for giving accurate moral advice" (1=*strongly disagree*, 7=*strongly agree*) | "Do you believe that chatbots/AI assistants are trusted authorities to give moral advice?" (1=*strongly disagree*, 7=*strongly agree*) |
-| Perceived Valence of AI Chatbots | "Chatbots/AI assistants are ______ at giving moral advice" (1 = *extremely bad*, 7 = *extremely good*) | — |
-| *(e) Tendency to anthropomorphize AI chatbots* | | |
-| Tendency to Anthropomorphize AI | — | Adapted Anthropomorphism Subscale of the Godspeed Questionnaire [@bartneck2009] |
-| *(f) Other personality traits* | | |
-| Fear of Negative Judgment | — | Brief Fear of Negative Evaluation Scale [@leary1983] |
-| Self-Reflective Tendencies | — | Self-reflection subscale of the Self-Reflection and Insight Scale [@grant2002] |
-| Deference to Authority (MFQ-2) | — | Authority subscale of the Moral Foundation Questionnaire (MFQ-2) [@atari2023] |
-| Deference to Authority (MAC-Q) | — | Deference subscale of the Morality-as-Cooperation Questionnaire [@curry2019] |
-| **Moderator** | | |
-| Access to AI Chatbots | — | "How accessible do you find AI chatbots for giving moral advice or guidance?" (1=*not at all accessible*, 7=*completely accessible*) |
-| Overall Access to Moral Advice Sources | — | Average accessibility across 13 non-AI, non-religious moral advice sources (1=*not at all accessible*, 7=*completely accessible*) |
+| Measure | Source or wording | Items | Response scale | Reliability, Study 1 | Reliability, Study 2 |
+|:------------|:------------------------------|:----|:--------------|:-------|:-------|
+| **Predictors** |  |  |  |  |  |
+| Self-Identified Religiosity | "To what extent do you consider yourself to be religious?" | 1 | Study 1: 1 = *not at all*, 5 = *very*. Study 2: 1 = *not at all*, 7 = *extremely* | Single item | Single item |
+| Religious Behavior Frequency | "How often do you attend religious services?" and "How often do you pray?" | `r s1_n_items[["Rel_Behavior_Freq"]]` | 1 = *never*, 7 = *once a day or more* | *r* = `r fmt_no_zero(s1_reliability[["Rel_Behavior_Freq"]])` | *r* = `r fmt_no_zero(s2_reliability[["Rel_Behavior_Freq"]])` |
+| **Outcomes** |  |  |  |  |  |
+| Frequency of Seeking Moral Advice from AI Chatbots | "How often do you look toward each of the below sources for moral advice and guidance?", rated for "Chatbots/AI assistants" as one of 18 listed sources | 1 | 1 = *never*, 7 = *once a day or more* | Single item | Single item |
+| Interest in Seeking Moral Advice from AI Chatbots† | "How interested are you in seeking moral advice or guidance from each of the following sources?" (Study 2: "each of the below sources"), rated for "Chatbots/AI assistants" as one of 18 listed sources | 1 | 1 = *not at all*, 7 = *extremely* | Single item | Single item |
+| **Mediators** |  |  |  |  |  |
+| *(a) Moral consultation disposition* |  |  |  |  |  |
+| Frequency of Seeking Moral Advice | Same question as the frequency outcome, rated for each of the 13 non-AI, non-religious sources | `r s1_n_items[["Moral_Frequency"]]` | 1 = *never*, 7 = *once a day or more* | α = `r fmt_no_zero(s1_reliability[["Moral_Frequency"]])` | α = `r fmt_no_zero(s2_reliability[["Moral_Frequency"]])` |
+| Interest in Seeking Moral Advice | Same question as the interest outcome, rated for each of the 13 non-AI, non-religious sources | `r s1_n_items[["Moral_Interest"]]` | 1 = *not at all*, 7 = *extremely* | α = `r fmt_no_zero(s1_reliability[["Moral_Interest"]])` | α = `r fmt_no_zero(s2_reliability[["Moral_Interest"]])` |
+| *(b) Epistemic humility* |  |  |  |  |  |
+| Open-Mindedness on Moral Issues | Moral Curiosity Scale [@hartman2022] | `r s1_n_items[["Moral_Curiosity"]]` | 7-point scale | α = `r fmt_no_zero(s1_reliability[["Moral_Curiosity"]])` | α = `r fmt_no_zero(s2_reliability[["Moral_Curiosity"]])` |
+| General Open-Mindedness | Curiosity and Exploration Inventory-II [@kashdan2009] | `r s1_n_items[["General_Curiosity"]]` | 5-point scale | α = `r fmt_no_zero(s1_reliability[["General_Curiosity"]])` | — |
+| Intellectual Humility (MMIH) | Multidimensional Intellectual Humility Scale [@alfano2017] | `r s1_n_items[["MMIH"]]` | 7-point scale | α = `r fmt_no_zero(s1_reliability[["MMIH"]])` | — |
+| Intellectual Humility (CIHS) | Comprehensive Intellectual Humility Scale [@krumrei-mancuso2016] | `r s1_n_items[["CIHS"]]` | 5-point scale | α = `r fmt_no_zero(s1_reliability[["CIHS"]])` | — |
+| *(c) Moral objectivism* |  |  |  |  |  |
+| Belief in Moral Objectivity | Study 1: "Objective morality means something is either good or bad regardless of what people believe. Some argue that morality is objective—fixed and independent of opinion. Others believe morality is subjective or relative—it depends on personal or cultural perspectives. To what extent do you believe that morality is objective or relative?" Study 2: "Do you believe that, in general, the answers to moral questions are objectively right or wrong, or they are based on people's subjective opinions and preferences?" | 1 | Study 1: slider, −50 = *entirely relative*, +50 = *entirely objective*. Study 2: 1 = *definitely subjective*, 7 = *definitely objective* | Single item | Single item |
+| *(d) Positive perception of AI chatbots* |  |  |  |  |  |
+| Perceived Authority of AI Chatbots | Study 1: "Chatbots/AI assistants are trusted authorities for giving accurate moral advice". Study 2: "Do you believe that chatbots/AI assistants are trusted authorities to give moral advice?" | 1 | 1 = *strongly disagree*, 7 = *strongly agree* | Single item | Single item |
+| Perceived Valence of AI Chatbots | "Chatbots/AI assistants are ______ at giving moral advice" | 1 | 1 = *extremely bad*, 7 = *extremely good* | Single item | — |
+| *(e) Tendency to anthropomorphize AI chatbots* |  |  |  |  |  |
+| Tendency to Anthropomorphize AI | Adapted Anthropomorphism Subscale of the Godspeed Questionnaire [@bartneck2009] | `r s2_n_items[["AI_Anthropomorphism"]]` | 5-point scale between two opposing adjectives | — | α = `r fmt_no_zero(s2_reliability[["AI_Anthropomorphism"]])` |
+| *(f) Other personality traits* |  |  |  |  |  |
+| Fear of Negative Judgment | Brief Fear of Negative Evaluation Scale [@leary1983] | `r s2_n_items[["FNES"]]` | 5-point scale | — | α = `r fmt_no_zero(s2_reliability[["FNES"]])` |
+| Self-Reflective Tendencies | Self-reflection subscale of the Self-Reflection and Insight Scale [@grant2002] | `r s2_n_items[["SR"]]` | 6-point scale | — | α = `r fmt_no_zero(s2_reliability[["SR"]])` |
+| Deference to Authority (MFQ-2) | Authority subscale of the Moral Foundation Questionnaire (MFQ-2) [@atari2023] | `r s2_n_items[["Authority_MFQ_2"]]` | 5-point scale | — | α = `r fmt_no_zero(s2_reliability[["Authority_MFQ_2"]])` |
+| Deference to Authority (MAC-Q) | Deference subscale of the Morality-as-Cooperation Questionnaire [@curry2019] | `r s2_n_items[["Authority_MAC"]]` | 0–100 slider | — | α = `r fmt_no_zero(s2_reliability[["Authority_MAC"]])` |
+| **Moderators** |  |  |  |  |  |
+| Access to AI Chatbots | "How accessible do you find each of the below sources for giving moral advice or guidance?", rated for "Chatbots/AI assistants" as one of 18 listed sources | 1 | 1 = *not at all accessible*, 7 = *completely accessible* | — | Single item |
+| Overall Access to Moral Advice Sources | Same question as access to AI chatbots, rated for each of the 13 non-AI, non-religious sources | `r s2_n_items[["Moral_Access"]]` | 1 = *not at all accessible*, 7 = *completely accessible* | — | α = `r fmt_no_zero(s2_reliability[["Moral_Access"]])` |
 
 : Variables Used in Study 1 and Study 2 {#tbl-methods}
 
-*Note: In Study 1, clusters (a) and (c) also collected non-moral-specific parallel measures (e.g., general frequency of and interest in seeking advice from non-AI, non-religious sources; belief in factual objectivity with "truth" in place of "morality"). These measures are included in the datasets, but the analyses are omitted for brevity, as the present study focuses on moral-specific constructs. Study 2 removed these non-moral-specific measures to reduce participant fatigue and narrow research focus.*
+*Note: Measures shown with their wording were written for these studies. Reliability is Cronbach's α for measures with three or more items or the correlation between the two items for religious behavior frequency. The 18 listed sources were social media, legacy media (e.g., newspaper, television), family, friends, colleagues and coworkers, religious or spiritual practices (e.g., praying or meditation), religious texts (e.g., Bible, Koran, Torah), religious leaders (e.g., priests, ministers, imams, rabbis), influencers, public figures, internet search, community leaders, educators, books, historical figures, online forums, chatbots/AI assistants, and yourself (use your own judgment). The 13 non-AI, non-religious sources exclude chatbots/AI assistants, yourself, and the three religious sources (religious or spiritual practices, religious texts, and religious leaders). Scores are item means for religious behavior frequency and the 13-source measures.*
 
 ## Demographic Characteristics of Included Participants in Study 1 and Study 2
 

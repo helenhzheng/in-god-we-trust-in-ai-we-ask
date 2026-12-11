@@ -148,6 +148,7 @@ Study1 <- Study1 %>%
       Spirituality == 1 ~ 1, Spirituality == 2 ~ 2, Spirituality == 3 ~ 3,
       Spirituality == 4 ~ 5, Spirituality == 6 ~ 4 # correcting error in Quatrics for Spirituality coding
     ),
+    AI_Authority_Moral = AI_Authority_Moral - 1, # correcting error in Qualtrics for AI_Authority_Moral coding (recorded as 2-8 instead of 1-7)
     Service = Services # normalise field name to match Study 2
   ) %>%
   recode_demographics() %>%
@@ -177,6 +178,16 @@ Study2 <- Study2 %>%
 Study2_date <- get_date_range(Study2)
 Study2_desc <- describe_sample(Study2)
 
+# --- Helper: reliability of a multi-item score, reported in the Variables table of the supplement ---
+# Two items: the correlation between them. Three or more items: Cronbach's alpha.
+scale_reliability <- function(items) {
+  items <- as.data.frame(lapply(items, function(x) as.numeric(as.character(x))))
+  items <- items[complete.cases(items), ]
+  k <- ncol(items)
+  if (k == 2) return(cor(items[[1]], items[[2]]))
+  k / (k - 1) * (1 - sum(apply(items, 2, var)) / var(rowSums(items)))
+}
+
 # ============================================================
 # STUDY 1 - CORE ANALYSIS DATA
 # ============================================================
@@ -188,19 +199,33 @@ s1_moral_interest <- Study1[, c(75:92)] %>%
   mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
   setNames(SOURCES)
 
+# Items behind each multi-item score, with reverse-keyed items already recoded.
+# The scores in s1_core and the reliabilities are both computed from this list.
+s1_items <- list(
+  Rel_Behavior_Freq = Study1[, c("Service", "Pray")],
+  Moral_Frequency = s1_moral_freq[, setdiff(names(s1_moral_freq), EXCLUDED_SOURCES)],
+  Moral_Interest = s1_moral_interest[, setdiff(names(s1_moral_interest), EXCLUDED_SOURCES)],
+  General_Curiosity = Study1[, c(96:105)],
+  Moral_Curiosity = Study1[, c(106:120)],
+  CIHS = Study1[, c(121:142)] %>%
+    mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
+    mutate(across(ends_with("_R"), ~ 6 - .)),
+  MMIH = Study1[, c(143:165)] %>%
+    mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
+    mutate(across(ends_with("_R"), ~ 8 - .))
+)
+s1_reliability <- sapply(s1_items, scale_reliability)
+s1_n_items <- sapply(s1_items, ncol)
+
 s1_core <- data.frame(
   AI_Moral_Frequency = s1_moral_freq$`Chatbots/AI Assistants`,
   AI_Moral_Interest = s1_moral_interest$`Chatbots/AI Assistants`,
-  Moral_Frequency = rowMeans(s1_moral_freq[, setdiff(names(s1_moral_freq), EXCLUDED_SOURCES)], na.rm = TRUE),
-  Moral_Interest = rowMeans(s1_moral_interest[, setdiff(names(s1_moral_interest), EXCLUDED_SOURCES)], na.rm = TRUE),
-  General_Curiosity = rowSums(Study1[, c(96:105)]),
-  Moral_Curiosity = rowSums(Study1[, c(106:120)]),
-  CIHS = rowSums(Study1[, c(121:142)] %>%
-    mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
-    mutate(across(ends_with("_R"), ~ 6 - .))),
-  MMIH = rowSums(Study1[, c(143:165)] %>%
-    mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
-    mutate(across(ends_with("_R"), ~ 8 - .))),
+  Moral_Frequency = rowMeans(s1_items$Moral_Frequency, na.rm = TRUE),
+  Moral_Interest = rowMeans(s1_items$Moral_Interest, na.rm = TRUE),
+  General_Curiosity = rowSums(s1_items$General_Curiosity),
+  Moral_Curiosity = rowSums(s1_items$Moral_Curiosity),
+  CIHS = rowSums(s1_items$CIHS),
+  MMIH = rowSums(s1_items$MMIH),
   Moral_Objectivity = Study1 %>% dplyr::select(starts_with("Moral.Objectivity")) %>% dplyr::pull(1),
   AI_Valence_Moral = Study1$AI_Valence_moral,
   AI_Authority_Moral = Study1$AI_Authority_Moral,
@@ -259,27 +284,44 @@ s2_moral_access <- Study2[, c(52:69)] %>%
   mutate(across(everything(), ~ as.numeric(as.character(.)))) %>%
   setNames(SOURCES)
 
+# Items behind each multi-item score, with reverse-keyed items already recoded.
+# The scores in s2_core and the reliabilities are both computed from this list.
+s2_items <- list(
+  Rel_Behavior_Freq = Study2[, c("Service", "Pray")],
+  Moral_Frequency = s2_moral_freq[, setdiff(names(s2_moral_freq), EXCLUDED_SOURCES)],
+  Moral_Interest = s2_moral_interest[, setdiff(names(s2_moral_interest), EXCLUDED_SOURCES)],
+  Moral_Access = s2_moral_access[, setdiff(names(s2_moral_access), EXCLUDED_SOURCES)],
+  Moral_Curiosity = Study2 %>% dplyr::select(starts_with("MCS")),
+  AI_Anthropomorphism = Study2 %>% dplyr::select(starts_with("Anthropomorphism")),
+  FNES = Study2 %>%
+    dplyr::select(starts_with("FNES")) %>%
+    mutate(across(ends_with("_R"), ~ 6 - as.numeric(.))),
+  SR = Study2 %>%
+    dplyr::select(starts_with("SR")) %>%
+    mutate(across(ends_with("_R"), ~ 7 - as.numeric(.))),
+  Authority_MFQ_2 = Study2 %>% dplyr::select(starts_with("MFQ_2_Authority")),
+  Authority_MAC = Study2[, c(192, 193, 194)]
+)
+s2_reliability <- sapply(s2_items, scale_reliability)
+s2_n_items <- sapply(s2_items, ncol)
+
 s2_core <- data.frame(
   AI_Moral_Frequency = s2_moral_freq$`Chatbots/AI Assistants`,
   AI_Moral_Interest = s2_moral_interest$`Chatbots/AI Assistants`,
   AI_Moral_Access = s2_moral_access$`Chatbots/AI Assistants`,
-  Moral_Frequency = rowMeans(s2_moral_freq[, setdiff(names(s2_moral_freq), EXCLUDED_SOURCES)], na.rm = TRUE),
-  Moral_Interest = rowMeans(s2_moral_interest[, setdiff(names(s2_moral_interest), EXCLUDED_SOURCES)], na.rm = TRUE),
-  Moral_Access = rowMeans(s2_moral_access[, setdiff(names(s2_moral_access), EXCLUDED_SOURCES)], na.rm = TRUE),
-  Moral_Curiosity = rowSums(Study2 %>% dplyr::select(starts_with("MCS"))),
+  Moral_Frequency = rowMeans(s2_items$Moral_Frequency, na.rm = TRUE),
+  Moral_Interest = rowMeans(s2_items$Moral_Interest, na.rm = TRUE),
+  Moral_Access = rowMeans(s2_items$Moral_Access, na.rm = TRUE),
+  Moral_Curiosity = rowSums(s2_items$Moral_Curiosity),
   Moral_Objectivity = Study2 %>% dplyr::select(starts_with("Moral Objectivism")) %>% dplyr::pull(1),
   AI_Authority_Moral = Study2 %>% dplyr::select(starts_with("AI Authority")) %>% dplyr::pull(1),
-  AI_Anthropomorphism = rowMeans(Study2 %>% dplyr::select(starts_with("Anthropomorphism"))),
-  FNES = rowSums(Study2 %>%
-    dplyr::select(starts_with("FNES")) %>%
-    mutate(across(ends_with("_R"), ~ 6 - as.numeric(.)))),
-  SR = rowSums(Study2 %>%
-    dplyr::select(starts_with("SR")) %>%
-    mutate(across(ends_with("_R"), ~ 7 - as.numeric(.)))),
-  Authority_MFQ_2 = rowSums(Study2 %>% dplyr::select(starts_with("MFQ_2_Authority"))),
-  Authority_MAC = rowSums(Study2[, c(192, 193, 194)]),
+  AI_Anthropomorphism = rowMeans(s2_items$AI_Anthropomorphism),
+  FNES = rowSums(s2_items$FNES),
+  SR = rowSums(s2_items$SR),
+  Authority_MFQ_2 = rowSums(s2_items$Authority_MFQ_2),
+  Authority_MAC = rowSums(s2_items$Authority_MAC),
   Religiosity = Study2$Religiosity,
-  Rel_Behavior_Freq = rowMeans(Study2[, c("Service", "Pray")]),
+  Rel_Behavior_Freq = rowMeans(s2_items$Rel_Behavior_Freq),
   Age = Study2$Age,
   Education = Study2$Education,
   Political = Study2$Political_overall,
