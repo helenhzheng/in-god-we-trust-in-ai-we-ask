@@ -196,7 +196,7 @@ Columns that were collected but not analyzed in the manuscript are marked in bol
 | 181 | `NFC_S_14` | Read each of the following statements and decide how much you agree with each according to your beliefs and experiences. - I do not usually consult many different opinions before forming my own view. | Collected, not reported |
 | 182 | `NFC_S_15` | Read each of the following statements and decide how much you agree with each according to your beliefs and experiences. - I dislike unpredictable situations. | Collected, not reported |
 | 183 | `AI-Authority ` | Chatbots/ AI assistants are trusted authorities for giving accurate advice | Collected, not reported |
-| 184 | `AI_Authority_Moral` | Chatbots/ AI assistants are trusted authorities for giving accurate moral advice | Mediator (Perceived Authority of AI) |
+| 184 | `AI_Authority_Moral` | Chatbots/ AI assistants are trusted authorities for giving accurate moral advice | Mediator (Perceived Authority of AI). Qualtrics recorded the seven response options as 2-8 instead of 1-7; the R code subtracts 1 so that 1 = strongly disagree and 7 = strongly agree. |
 | 185 | `AI_Valence` | Chatbots/ AI assistants are _____ at giving advice | Collected, not reported |
 | 186 | `AI_Valence_moral` | Chatbots/ AI assistants are _____ at giving moral advice. | Mediator (Perceived Valence of AI) |
 | 187 | `factual_resp` | What is the number that comes immediately before 23? | Attention check |
