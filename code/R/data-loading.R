@@ -63,6 +63,36 @@ get_date_range <- function(dataset) {
   paste0(format(d_min, "%B %d, %Y"), "\u2013", format(d_max, "%B %d, %Y"))
 }
 
+# --- Helper: sample description reported in the Participants subsection ---
+describe_sample <- function(df) {
+  genders <- c("Woman", "Man", "Other", "Prefer not to disclose")
+  gender_n <- sapply(genders, function(g) sum(df$Gender %in% g))
+
+  # Religious affiliation: one category per participant; more than one selection = "Multifaith"
+  faith_cols <- grep("^Faith_[0-9]+$", names(df), value = TRUE)
+  faith_n <- NULL
+  if (length(faith_cols) > 0) {
+    picked <- as.matrix(df[, faith_cols]) == 1
+    picked[is.na(picked)] <- FALSE
+    n_picked <- rowSums(picked)
+    faith <- ifelse(n_picked == 0, "Did not answer",
+      ifelse(n_picked > 1, "Multifaith", FAITH_MAP[max.col(picked, ties.method = "first")])
+    )
+    faiths <- c(FAITH_MAP, "Multifaith", "Did not answer")
+    faith_n <- sapply(faiths, function(f) sum(faith == f))
+  }
+
+  list(
+    n          = nrow(df),
+    age_m      = mean(df$Age, na.rm = TRUE),
+    age_sd     = sd(df$Age, na.rm = TRUE),
+    gender_n   = gender_n,
+    gender_pct = 100 * gender_n / nrow(df),
+    faith_n    = faith_n,
+    faith_pct  = if (is.null(faith_n)) NULL else 100 * faith_n / nrow(df)
+  )
+}
+
 # ============================================================
 # PILOT STUDY 1
 # ============================================================
@@ -124,6 +154,7 @@ Study1 <- Study1 %>%
   mutate(Rel_Behavior_Freq = (Service + Pray) / 2)
 
 Study1_date <- get_date_range(Study1)
+Study1_desc <- describe_sample(Study1)
 
 # ============================================================
 # STUDY 2
@@ -144,6 +175,7 @@ Study2 <- Study2 %>%
   mutate(Rel_Behavior_Freq = (Service + Pray) / 2)
 
 Study2_date <- get_date_range(Study2)
+Study2_desc <- describe_sample(Study2)
 
 # ============================================================
 # STUDY 1 - CORE ANALYSIS DATA

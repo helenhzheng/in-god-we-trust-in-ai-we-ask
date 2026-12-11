@@ -466,21 +466,16 @@ select_representatives <- function(results_df, data, exclude = NULL) {
 create_demo_summary <- function(dataset, dataset_name) {
   sl <- list()
 
-  # Date, N, Age
+  # Date, N, Age, Gender: same figures as the Participants subsection (describe_sample)
+  ds <- describe_sample(dataset)
   sl$`Data Collection Date` <- get_date_range(dataset)
-  sl$`Sample Size (N)` <- nrow(dataset)
+  sl$`Sample Size (N)` <- ds$n
   sl$`Age (Mean +/- SD)` <- paste0(
-    sprintf("%.2f", mean(dataset$Age, na.rm = TRUE)), " +/- ",
-    sprintf("%.2f", sd(dataset$Age, na.rm = TRUE))
+    sprintf("%.2f", ds$age_m), " +/- ",
+    sprintf("%.2f", ds$age_sd)
   )
-
-  # Gender
-  gc <- dataset %>% group_by(Gender) %>%
-    summarise(Count = n(), .groups = "drop") %>%
-    mutate(Pct = sprintf("%.2f", (Count / sum(Count)) * 100))
-  for (g in c("Woman", "Man", "Other", "Prefer not to disclose")) {
-    row <- gc %>% filter(Gender == g)
-    sl[[paste0("Gender - ", g)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0.00%)"
+  for (g in names(ds$gender_n)) {
+    sl[[paste0("Gender - ", g)]] <- paste0(ds$gender_n[[g]], " (", sprintf("%.2f", ds$gender_pct[[g]]), "%)")
   }
 
   # SES
@@ -524,33 +519,9 @@ create_demo_summary <- function(dataset, dataset_name) {
     }
   }
 
-  # Faith
-  faith_cols <- dataset %>% dplyr::select(matches("^Faith_\\d+$")) %>% names()
-  if (length(faith_cols) > 0) {
-    fs <- dataset %>%
-      dplyr::select(all_of(faith_cols)) %>%
-      rowwise() %>%
-      mutate(
-        faith_count = sum(c_across(all_of(faith_cols)) == 1, na.rm = TRUE),
-        Faith = case_when(
-          faith_count == 0 ~ "Did not answer",
-          faith_count > 1 ~ "Multifaith",
-          TRUE ~ {
-            idx <- which(c_across(all_of(faith_cols)) == 1)
-            if (length(idx) == 1) FAITH_MAP[idx] else "Did not answer"
-          }
-        )
-      ) %>%
-      ungroup() %>%
-      dplyr::select(Faith) %>%
-      group_by(Faith) %>%
-      summarize(Count = n(), .groups = "drop") %>%
-      mutate(Pct = sprintf("%.2f", (Count / sum(Count)) * 100))
-
-    for (f in c(FAITH_MAP, "Multifaith", "Did not answer")) {
-      row <- fs %>% filter(Faith == f)
-      sl[[paste0("Faith - ", f)]] <- if (nrow(row) > 0) paste0(row$Count, " (", row$Pct, "%)") else "0 (0.00%)"
-    }
+  # Faith: same figures as the Participants subsection (describe_sample)
+  for (f in names(ds$faith_n)) {
+    sl[[paste0("Faith - ", f)]] <- paste0(ds$faith_n[[f]], " (", sprintf("%.2f", ds$faith_pct[[f]]), "%)")
   }
 
   result <- data.frame(Characteristic = names(sl), Value = unlist(sl), row.names = NULL)

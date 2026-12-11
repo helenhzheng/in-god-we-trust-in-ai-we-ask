@@ -9,13 +9,17 @@ if (!exists("MANUSCRIPT_MODE") || !MANUSCRIPT_MODE) {
 
 ### Participants
 
-All participants were recruited through Prolific. Responses were excluded if incomplete, flagged by Qualtrics as likely fraudulent, with duplicated Prolific IDs, or failed attention checks. Two pilot studies are reported in the [Pilot Studies](#sec-supp-pilot-studies) section of the Supplementary Materials. The two pre-registered studies used stratified sampling to ensure balanced representation across sex, age, ethnicity (based on simplified U.S. census categories), and political affiliation (see @tbl-participants in the Supplementary Materials). Study 1 (*N* = `r nrow(Study1)`) data were collected `r Study1_date`, and Study 2 (*N* = `r nrow(Study2)`) data were collected `r Study2_date`. 
+All participants were recruited from Prolific and completed the study on Qualtrics. The two pre-registered studies used stratified sampling to ensure balanced representation across sex, age, ethnicity (based on simplified U.S. census categories), and political affiliation. Responses were excluded if they did not provide consent, were flagged by Qualtrics as likely fraudulent, failed attention checks, or ended halfway.
+
+Two pilot studies are reported in the [Pilot Studies](#sec-supp-pilot-studies) section of the Supplementary Materials.
+
+The final sample of Study 1, collected on `r Study1_date`, comprised `r Study1_desc$n` participants, consisting of `r sprintf("%.2f", Study1_desc$gender_pct[["Man"]])`% men and `r sprintf("%.2f", Study1_desc$gender_pct[["Woman"]])`% women, with a mean age of `r sprintf("%.2f", Study1_desc$age_m)` (*SD* = `r sprintf("%.2f", Study1_desc$age_sd)`). In Study 1, `r sprintf("%.2f", Study1_desc$faith_pct[["Christian"]])`% of participants identified as Christian, `r sprintf("%.2f", Study1_desc$faith_pct[["Agnostic"]])`% as agnostic, and `r sprintf("%.2f", Study1_desc$faith_pct[["Atheist"]])`% as atheist. The final sample of Study 2, collected on `r Study2_date`, comprised `r Study2_desc$n` participants, consisting of `r sprintf("%.2f", Study2_desc$gender_pct[["Man"]])`% men and `r sprintf("%.2f", Study2_desc$gender_pct[["Woman"]])`% women, with a mean age of `r sprintf("%.2f", Study2_desc$age_m)` (*SD* = `r sprintf("%.2f", Study2_desc$age_sd)`). In Study 2, `r sprintf("%.2f", Study2_desc$faith_pct[["Christian"]])`% of participants identified as Christian, `r sprintf("%.2f", Study2_desc$faith_pct[["Agnostic"]])`% as agnostic, and `r sprintf("%.2f", Study2_desc$faith_pct[["Atheist"]])`% as atheist. See @tbl-participants in the Supplementary Materials for the full demographic breakdown.
 
 ### Procedures
 
 Study 1 ([pre-registered](https://aspredicted.org/mv2z-t7dw.pdf)) and Study 2 ([pre-registered](https://aspredicted.org/z378hg.pdf)) provided the primary empirical test and formal replication/extension, respectively. All data are publicly accessible on the [Open Science Framework](https://osf.io/qfv9d). Detailed discrepancies between the pre-registrations and the reported analyses are documented in @tbl-pre-reg-deviations in the Supplementary Materials. Target sample sizes were determined by a priori power analyses detailed in the pre-registration documents. Post-hoc power analyses are detailed in the Results section. 
 
-All participants completed the study on Qualtrics. After providing informed consent, they answered a series of questionnaires presented primarily in randomized order to reduce order effects. Demographic questions were administered at the end of the survey.
+After providing informed consent, participants answered a series of questionnaires presented primarily in randomized order to reduce order effects. Demographic questions were administered at the end of the survey.
 
 ### Measures
 
