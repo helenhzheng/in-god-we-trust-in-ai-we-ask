@@ -201,7 +201,7 @@ Columns that were collected but not analyzed in the manuscript are marked in bol
 | 186 | `AI_Valence_moral` | Chatbots/ AI assistants are _____ at giving moral advice. | Mediator (Perceived Valence of AI) |
 | 187 | `factual_resp` | What is the number that comes immediately before 23? | Attention check |
 | 188 | `Religiosity` | To what extent do you consider yourself to be religious? | Predictor |
-| 189 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not reported |
+| 189 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not used in the analyses; correlations with the religiosity measures reported in the note to the variables table |
 | 190 | `God` | Do you believe in God? - Selected Choice | Demographic |
 | 191 | `God_3_TEXT` | Do you believe in God? - Other - Text | Demographic |
 | 192 | `Faith_1` | Which of the following religious affiliations do you identify with? - Selected Choice - Agnostic | Demographic |
@@ -238,7 +238,7 @@ Columns that were collected but not analyzed in the manuscript are marked in bol
 | 223 | `Political_party_4_TEXT` | In politics today, do you consider yourself a: - Something else - Text | Collected, not reported |
 | 224 | `Political_overall` | Politically, how liberal or conservative are you? | Covariate / Demographic |
 
-Study 1 collected-but-not-reported columns include: (a) general (non-moral) advice frequency and interest items (cols 14–53) — parallel measures that replaced "moral" with general advice seeking; (b) Truth Objectivity (col 166) — a non-moral parallel of Moral Objectivity using "truth" in place of "morality"; (c) Need for Cognition Short (cols 168–182); (d) general AI Authority and AI Valence (cols 183, 185) — non-moral parallels of the moral-specific items; (e) Spirituality (col 189).
+Study 1 collected-but-not-reported columns include: (a) general (non-moral) advice frequency and interest items (cols 14–53) — parallel measures that replaced "moral" with general advice seeking; (b) Truth Objectivity (col 166) — a non-moral parallel of Moral Objectivity using "truth" in place of "morality"; (c) Need for Cognition Short (cols 168–182); (d) general AI Authority and AI Valence (cols 183, 185) — non-moral parallels of the moral-specific items; (e) Spirituality (col 189), reported only as correlations with the religiosity measures in the note to the variables table.
 ## Study 2 (Study2.csv) — 238 columns
 
 | # | Column Name | Description (Row 2) | Purpose |
@@ -445,7 +445,7 @@ Study 1 collected-but-not-reported columns include: (a) general (non-moral) advi
 | 200 | `MAC-Q_21` | When you decide whether something is right or wrong, to what extent are the following considerations relevant to your thinking? (0–100; not at all relevant, not very relevant, slightly relevant, somewhat relevant, very relevant, extremely relevant) - Whether or not someone’s property was damaged. | Collected, not reported |
 | 201 | `factual_resp` | What is the number that comes immediately before 23? | Attention check |
 | 202 | `Religiosity` | To what extent do you consider yourself to be religious? | Predictor |
-| 203 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not reported |
+| 203 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not used in the analyses; correlations with the religiosity measures reported in the note to the variables table |
 | 204 | `God` | Do you believe in God? - Selected Choice | Demographic |
 | 205 | `God_3_TEXT` | Do you believe in God? - Other - Text | Demographic |
 | 206 | `Faith_1` | Which of the following religious affiliations do you identify with? - Selected Choice - Agnostic | Demographic |
@@ -483,7 +483,7 @@ Study 1 collected-but-not-reported columns include: (a) general (non-moral) advi
 | 238 | `Political_overall` | Politically, how liberal or conservative are you? | Covariate / Demographic |
 
 
-Study 2 collected-but-not-reported columns include: (a) Godspeed subscales beyond Anthropomorphism — Animacy (cols 93–98), Likeability (cols 99–103), Intelligence (cols 104–108), Safety (cols 109–111); (b) Insight subscale of the SRIS (cols 136–143) — only the Self-Reflection subscale was used; (c) MFQ-2 subscales beyond Authority — Care, Equality, Proportionality, Loyalty, Purity; (d) MAC-Q items beyond the two Deference items (cols 192, 194); (e) Spirituality (col 203).
+Study 2 collected-but-not-reported columns include: (a) Godspeed subscales beyond Anthropomorphism — Animacy (cols 93–98), Likeability (cols 99–103), Intelligence (cols 104–108), Safety (cols 109–111); (b) Insight subscale of the SRIS (cols 136–143) — only the Self-Reflection subscale was used; (c) MFQ-2 subscales beyond Authority — Care, Equality, Proportionality, Loyalty, Purity; (d) MAC-Q items beyond the two Deference items (cols 192, 194); (e) Spirituality (col 203), reported only as correlations with the religiosity measures in the note to the variables table.
 
 ## Pilot 1 (P1.csv) — 42 columns
 

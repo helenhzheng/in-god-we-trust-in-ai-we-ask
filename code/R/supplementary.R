@@ -136,3 +136,26 @@ plot_cor_heatmap <- function(data, var_names = NULL, title = NULL,
     ) +
     labs(x = NULL, y = NULL)
 }
+
+# ============================================================
+# SPIRITUALITY (single item, collected in both studies, not used in the analyses)
+# ============================================================
+# Correlations with the two religiosity measures and with the frequency outcome.
+# Reported in the note to the variables table in the supplement and in the
+# response letter; both read spirit_cor, so the values are computed once.
+
+if (exists("Study1") && exists("Study2") && exists("s1_core") && exists("s2_core")) {
+  spirit_vars <- c("Religiosity", "Rel_Behavior_Freq", "AI_Moral_Frequency")
+
+  spirit_r <- function(study, core) {
+    stopifnot(nrow(study) == nrow(core))
+    sapply(spirit_vars, function(v) {
+      fmt_no_zero(cor(study$Spirituality, core[[v]], use = "complete.obs"), 2)
+    })
+  }
+
+  spirit_cor <- list(
+    s1 = spirit_r(Study1, s1_core),
+    s2 = spirit_r(Study2, s2_core)
+  )
+}

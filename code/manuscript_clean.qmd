@@ -43,7 +43,7 @@ keywords:
   - Moral Advice Seeking
   - Human-Computer Interaction
 author-note:
-  blank-lines-above-author-note: 2
+  blank-lines-above-author-note: 1
   disclosures:
     study-registration: "Both studies were pre-registered at AsPredicted (Study 1: https://aspredicted.org/mv2z-t7dw.pdf; Study 2: https://aspredicted.org/z378hg.pdf)."
     data-sharing: "Datasets, code, and other research materials can be found at (https://osf.io/qfv9d)."
