@@ -201,7 +201,7 @@ Columns that were collected but not analyzed in the manuscript are marked in bol
 | 186 | `AI_Valence_moral` | Chatbots/ AI assistants are _____ at giving moral advice. | Mediator (Perceived Valence of AI) |
 | 187 | `factual_resp` | What is the number that comes immediately before 23? | Attention check |
 | 188 | `Religiosity` | To what extent do you consider yourself to be religious? | Predictor |
-| 189 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not used in the analyses; correlations with the religiosity measures reported in the note to the variables table |
+| 189 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not included in the models; correlations with the religiosity measures reported in the note to the variables table |
 | 190 | `God` | Do you believe in God? - Selected Choice | Demographic |
 | 191 | `God_3_TEXT` | Do you believe in God? - Other - Text | Demographic |
 | 192 | `Faith_1` | Which of the following religious affiliations do you identify with? - Selected Choice - Agnostic | Demographic |
@@ -445,7 +445,7 @@ Study 1 collected-but-not-reported columns include: (a) general (non-moral) advi
 | 200 | `MAC-Q_21` | When you decide whether something is right or wrong, to what extent are the following considerations relevant to your thinking? (0–100; not at all relevant, not very relevant, slightly relevant, somewhat relevant, very relevant, extremely relevant) - Whether or not someone’s property was damaged. | Collected, not reported |
 | 201 | `factual_resp` | What is the number that comes immediately before 23? | Attention check |
 | 202 | `Religiosity` | To what extent do you consider yourself to be religious? | Predictor |
-| 203 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not used in the analyses; correlations with the religiosity measures reported in the note to the variables table |
+| 203 | `Spirituality` | To what extent do you consider yourself to be spiritual? | Collected, not included in the models; correlations with the religiosity measures reported in the note to the variables table |
 | 204 | `God` | Do you believe in God? - Selected Choice | Demographic |
 | 205 | `God_3_TEXT` | Do you believe in God? - Other - Text | Demographic |
 | 206 | `Faith_1` | Which of the following religious affiliations do you identify with? - Selected Choice - Agnostic | Demographic |

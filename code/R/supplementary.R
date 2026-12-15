@@ -138,7 +138,7 @@ plot_cor_heatmap <- function(data, var_names = NULL, title = NULL,
 }
 
 # ============================================================
-# SPIRITUALITY (single item, collected in both studies, not used in the analyses)
+# SPIRITUALITY (single item, collected in both studies, not included in the models)
 # ============================================================
 # Correlations with the two religiosity measures and with the frequency outcome.
 # Reported in the note to the variables table in the supplement and in the

@@ -11,7 +11,7 @@ SOURCES <- c(
   "Chatbots/AI Assistants", "Yourself"
 )
 
-# Sources excluded from composite disposition scores.
+# Sources excluded from composite tendency scores.
 # "Chatbots/AI Assistants" is excluded because it is the outcome variable;
 # "Yourself" is excluded because internal deliberation is not external guidance;
 # the three religious sources are excluded to avoid criterion contamination with the religiosity predictor.
@@ -384,7 +384,7 @@ S2_CORE_NAMES <- c(
 # --- Mediator cluster membership ---
 # Used by pick_cluster_reps() in supplementary.R to select one mediator per cluster.
 # Cluster letters match the 8-cluster moral consultancy framework:
-#   a = Moral Consultation Disposition (frequency / interest)
+#   a = Moral Consultation Tendency (frequency / interest)
 #   b = Moral Open-mindedness (general curiosity, moral curiosity, CIHS, MMIH)
 #   c = Moral Meta-cognition (belief in moral objectivity)
 #   d = AI Perception (perceived valence / authority of AI)
