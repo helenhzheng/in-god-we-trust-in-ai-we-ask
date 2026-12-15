@@ -24,7 +24,7 @@ Our studies were pre-registered on AsPredicted ([Study 1](https://aspredicted.or
 | **Primary Predictor Choice** | Test both self-identified religiosity and religious behavior frequency. | Focused on religious behavior frequency as the primary predictor in main text for Question 3 and 4. Self-identified religiosity results are reported in the Supplementary Materials. | Religious behavior frequency measures concrete frequency of attendance and prayer, anchoring on frequency from never to more than once every day. It also exhibited consistently larger effect sizes.|
 | **Outcome (DV) Selection** | Test both frequency of and interest in seeking moral advice from AI chatbots. | Focused on **Frequency** as the primary outcome in the main text. Interest-based results are reported in the Supplementary Materials. | Moving the secondary interest outcome to the supplement reduces main-text length and redundancy, as results for Interest largely mirror those for Frequency. |
 | **Model Presentation** | Simple linear regressions for primary hypotheses. | Presented the multiple regression models controlling for demographic covariates in the main text and simple regressionsin the Supplementary Material for Questions 1 and 2. | Control for demographic covariates is more conservative and robust. Moving simple regressions to the supplement reduces main-text table size and redundancy. |
-| **Parallel Mediation** | Study 1: separate mediation models only. Study 2: separate mediation models, then one parallel model with every mediator that showed a significant indirect association, if multicollinearity was not a problem. | Saturated parallel models with cluster-representative mediators in both studies. | The pre-registration did not specify how to structure the parallel models. From each cluster with at least one significant individual indirect effect, we chose the candidate mediator with the largest proportion mediated, to minimize criterion contamination among highly correlated scales. |
+| **Parallel Mediation** | Study 1: separate mediation models only. Study 2: separate mediation models, then one parallel model with every mediator that showed a significant indirect association, if multicollinearity was not a problem. | Saturated parallel models with cluster-representative mediators in both studies. | The pre-registration did not specify how to structure the parallel models. From each cluster with at least one significant indirect association in the single-mediator models, we chose the candidate mediator with the largest proportion mediated, to minimize criterion contamination among highly correlated scales. |
 | **Study 2 Moderation** | Moderated mediation, with the two access measures entered as moderators in the mediation model. | Simple moderation of the association between religiosity and seeking moral advice from AI chatbots, tested separately for each access measure. | We used simple moderation models because they address the same question, whether access changes the association, and are easier to interpret. |
 | **Study 1 General Topic Data** | Collect and analyze general (non-moral) advice seeking and truth objectivity. | Excluded general-topic analyses from the text. | Study 1 collected 12 split hypotheses across general vs. moral and self-identified religiosity vs. religious behavior frequency. The general advice-seeking measures showed a similar but somewhat weaker pattern (religious behavior frequency and frequency of seeking advice from AI chatbots: general advice, *r* = `r fmt_no_zero(cor(s1_core$Rel_Behavior_Freq, s1_general$AI_Frequency))`; moral advice, *r* = `r fmt_no_zero(cor(s1_core$Rel_Behavior_Freq, s1_core$AI_Moral_Frequency))`). We focused on moral advice because seeking moral advice differs from seeking advice in general: laypeople expect a moral expert to be virtuous and other kinds of experts to be knowledgeable [@schmittat2020], and people are averse to AI in the moral domain [@bigman2018]. Moral advice is thus the more counterintuitive domain for AI chatbots and the more relevant domain for religiosity. We therefore omitted general-topic analyses for brevity. All raw data and codebooks are published on OSF for public review. |
 
@@ -71,7 +71,7 @@ Three measures were revised between studies: self-identified religiosity was res
 
 : Variables Used in Study 1 and Study 2 {#tbl-methods}
 
-*Note: Measures shown with their wording were written for these studies. Reliability is Cronbach's α for measures with three or more items or the correlation between the two items for religious behavior frequency. The 18 listed sources were social media, legacy media (e.g., newspaper, television), family, friends, colleagues and coworkers, religious or spiritual practices (e.g., praying or meditation), religious texts (e.g., Bible, Koran, Torah), religious leaders (e.g., priests, ministers, imams, rabbis), influencers, public figures, internet search, community leaders, educators, books, historical figures, online forums, chatbots/AI assistants, and yourself (use your own judgment). The 13 non-AI, non-religious sources exclude chatbots/AI assistants, yourself, and the three religious sources (religious or spiritual practices, religious texts, and religious leaders). Scores are item means for religious behavior frequency and the 13-source measures. †Results for this outcome are reported in the Supplementary Materials. ‡We did not include spirituality in the models because it overlapped strongly with both religiosity measures: it correlated with self-identified religiosity at r = `r spirit_cor$s1[["Religiosity"]]` in Study 1 and r = `r spirit_cor$s2[["Religiosity"]]` in Study 2, and with religious behavior frequency at r = `r spirit_cor$s1[["Rel_Behavior_Freq"]]` in Study 1 and r = `r spirit_cor$s2[["Rel_Behavior_Freq"]]` in Study 2.*
+*Note: Measures shown with their wording were written for these studies. Reliability is Cronbach's α for measures with three or more items or the correlation between the two items for religious behavior frequency. The 18 listed sources were social media, legacy media (e.g., newspaper, television), family, friends, colleagues and coworkers, religious or spiritual practices (e.g., praying or meditation), religious texts (e.g., Bible, Koran, Torah), religious leaders (e.g., priests, ministers, imams, rabbis), influencers, public figures, internet search, community leaders, educators, books, historical figures, online forums, chatbots/AI assistants, and yourself (use your own judgment). The 13 non-AI, non-religious sources exclude chatbots/AI assistants, yourself, and the three religious sources (religious or spiritual practices, religious texts, and religious leaders). Scores are item means for religious behavior frequency and the 13-source measures. †Results for this outcome are reported in the Supplementary Materials. ‡Spirituality was not part of our pre-registered models. It correlated with self-identified religiosity at r = `r spirit_cor$s1[["Religiosity"]]` in Study 1 and r = `r spirit_cor$s2[["Religiosity"]]` in Study 2, and with religious behavior frequency at r = `r spirit_cor$s1[["Rel_Behavior_Freq"]]` in Study 1 and r = `r spirit_cor$s2[["Rel_Behavior_Freq"]]` in Study 2. Both religiosity measures remained significantly associated with the frequency of seeking moral advice from AI chatbots when we entered spirituality alongside them (self-identified religiosity: β = `r spirit_reg$rel_s1[["beta"]]`, p `r spirit_reg$rel_s1[["p"]]` in Study 1, and β = `r spirit_reg$rel_s2[["beta"]]`, p `r spirit_reg$rel_s2[["p"]]` in Study 2; religious behavior frequency: β = `r spirit_reg$rbf_s1[["beta"]]`, p `r spirit_reg$rbf_s1[["p"]]` in Study 1, and β = `r spirit_reg$rbf_s2[["beta"]]`, p `r spirit_reg$rbf_s2[["p"]]` in Study 2).*
 
 ## Demographic Characteristics of Included Participants in Study 1 and Study 2
 
@@ -396,7 +396,7 @@ For the individual mediation analyses, candidate mediators were included only if
 
 ```{r tbl-rel-freq-s1-mediation}
 #| label: tbl-rel-freq-s1-mediation
-#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Self-Identified Religiosity → Mediator → AI Moral Frequency)"
+#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Association) Analyses (Self-Identified Religiosity → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rel_freq_s1, selected_mediators = names(rep_mediators_rel_freq_s1$mediators))
@@ -404,7 +404,7 @@ mediation_table_from_results(ind_mediation_rel_freq_s1, selected_mediators = nam
 
 ```{r tbl-rel-freq-s2-mediation}
 #| label: tbl-rel-freq-s2-mediation
-#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Self-Identified Religiosity → Mediator → AI Moral Frequency)"
+#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Association) Analyses (Self-Identified Religiosity → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rel_freq_s2, selected_mediators = names(rep_mediators_rel_freq_s2$mediators))
@@ -414,7 +414,7 @@ mediation_table_from_results(ind_mediation_rel_freq_s2, selected_mediators = nam
 
 ```{r tbl-rbf-freq-s1-mediation}
 #| label: tbl-rbf-freq-s1-mediation
-#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
+#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Association) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (adjusted *p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rbf_freq_s1, selected_mediators = names(rep_mediators_rbf_freq_s1$mediators))
@@ -422,7 +422,7 @@ mediation_table_from_results(ind_mediation_rbf_freq_s1, selected_mediators = nam
 
 ```{r tbl-rbf-freq-s2-mediation}
 #| label: tbl-rbf-freq-s2-mediation
-#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
+#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Association) Analyses (Religious Behavior Frequency → Mediator → AI Moral Frequency)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (adjusted *p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rbf_freq_s2, selected_mediators = names(rep_mediators_rbf_freq_s2$mediators))
@@ -432,7 +432,7 @@ mediation_table_from_results(ind_mediation_rbf_freq_s2, selected_mediators = nam
 
 ```{r tbl-rel-int-s1-mediation}
 #| label: tbl-rel-int-s1-mediation
-#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Self-Identified Religiosity → Mediator → AI Moral Interest)"
+#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Association) Analyses (Self-Identified Religiosity → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rel_int_s1, selected_mediators = names(rep_mediators_rel_int_s1$mediators))
@@ -440,7 +440,7 @@ mediation_table_from_results(ind_mediation_rel_int_s1, selected_mediators = name
 
 ```{r tbl-rel-int-s2-mediation}
 #| label: tbl-rel-int-s2-mediation
-#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Self-Identified Religiosity → Mediator → AI Moral Interest)"
+#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Association) Analyses (Self-Identified Religiosity → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rel_int_s2, selected_mediators = names(rep_mediators_rel_int_s2$mediators))
@@ -450,7 +450,7 @@ mediation_table_from_results(ind_mediation_rel_int_s2, selected_mediators = name
 
 ```{r tbl-rbf-int-s1-mediation}
 #| label: tbl-rbf-int-s1-mediation
-#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
+#| tbl-cap: "Study 1: Individual Statistical Mediation (Indirect Association) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rbf_int_s1, selected_mediators = names(rep_mediators_rbf_int_s1$mediators))
@@ -458,7 +458,7 @@ mediation_table_from_results(ind_mediation_rbf_int_s1, selected_mediators = name
 
 ```{r tbl-rbf-int-s2-mediation}
 #| label: tbl-rbf-int-s2-mediation
-#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Effect) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
+#| tbl-cap: "Study 2: Individual Statistical Mediation (Indirect Association) Analyses (Religious Behavior Frequency → Mediator → AI Moral Interest)"
 #| apa-note: "All paths show standardized coefficients (β) and percentile bootstrap 95% confidence intervals based on 5,000 bootstrap simulations. Only mediators significant (p < .05) in at least one regression model are included."
 
 mediation_table_from_results(ind_mediation_rbf_int_s2, selected_mediators = names(rep_mediators_rbf_int_s2$mediators))

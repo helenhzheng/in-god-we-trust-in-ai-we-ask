@@ -142,7 +142,7 @@ plot_cor_heatmap <- function(data, var_names = NULL, title = NULL,
 # ============================================================
 # Correlations with the two religiosity measures and with the frequency outcome.
 # Reported in the note to the variables table in the supplement and in the
-# response letter; both read spirit_cor, so the values are computed once.
+# response letter; both read spirit_cor and spirit_reg, so the values are computed once.
 
 if (exists("Study1") && exists("Study2") && exists("s1_core") && exists("s2_core")) {
   spirit_vars <- c("Religiosity", "Rel_Behavior_Freq", "AI_Moral_Frequency")
@@ -157,5 +157,25 @@ if (exists("Study1") && exists("Study2") && exists("s1_core") && exists("s2_core
   spirit_cor <- list(
     s1 = spirit_r(Study1, s1_core),
     s2 = spirit_r(Study2, s2_core)
+  )
+
+  # Each religiosity measure predicting the frequency outcome with spirituality entered
+  # alongside it: standardized coefficient and p value of the religiosity measure.
+  spirit_lm <- function(study, core, predictor) {
+    d <- data.frame(AI_Moral_Frequency = core$AI_Moral_Frequency,
+                    Spirituality = study$Spirituality)
+    d[[predictor]] <- core[[predictor]]
+    m <- lm(reformulate(c(predictor, "Spirituality"), "AI_Moral_Frequency"), data = d)
+    s <- apa_lm_summary(m, predictor)
+    p <- s[["p"]]
+    if (!grepl("^<", p)) p <- paste("=", p) # so the text reads "p = .025" or "p < .001"
+    c(beta = s[["Estimate"]], p = p)
+  }
+
+  spirit_reg <- list(
+    rel_s1 = spirit_lm(Study1, s1_core, "Religiosity"),
+    rel_s2 = spirit_lm(Study2, s2_core, "Religiosity"),
+    rbf_s1 = spirit_lm(Study1, s1_core, "Rel_Behavior_Freq"),
+    rbf_s2 = spirit_lm(Study2, s2_core, "Rel_Behavior_Freq")
   )
 }
