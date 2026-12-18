@@ -11,7 +11,7 @@ if (!exists("MANUSCRIPT_MODE") || !MANUSCRIPT_MODE) {
 
 ### Question 1: Is Self-Identified Religiosity Positively Associated With the Frequency of Seeking Moral Advice From AI Chatbots?
 
-Across two pilot studies (see [Pilot Studies](#sec-supp-pilot-studies) in the Supplementary Materials) and two pre-registered studies, self-identified religiosity was positively and significantly correlated with the frequency of seeking moral advice from AI chatbots (Study 1: `r fmt_cor_apa(correlation_rel_freq_s1, power_correlation_rel_freq_s1)`; Study 2: `r fmt_cor_apa(correlation_rel_freq_s2, power_correlation_rel_freq_s2)`).
+Across two pilot studies (see [Pilot Studies](#sec-supp-pilot-studies) in the Supplementary Materials) and two pre-registered studies, self-identified religiosity was positively and significantly correlated with the frequency of seeking moral advice from AI chatbots (Study 1: `r fmt_cor_apa(correlation_rel_freq_s1, power_correlation_rel_freq_s1)`; Study 2: `r fmt_cor_apa(correlation_rel_freq_s2, power_correlation_rel_freq_s2)`; see @fig-q1-collage).
 
 ```{r fig-q1-collage, fig.width=12, fig.height=3.6}
 #| label: fig-q1-collage
