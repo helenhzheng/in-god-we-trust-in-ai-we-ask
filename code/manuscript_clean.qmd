@@ -1,5 +1,5 @@
 ---
-title: 'In God We Trust, In AI We Ask: Religiosity Is Positively Associated with Seeking Moral Advice From AI Chatbots'
+title: 'In God We Trust, In AI We Ask: Religiosity Is Positively Associated With Seeking Moral Advice From AI Chatbots'
 shorttitle: "In God We Trust, In AI We Ask"
 authors:
   - name: Helen Huiting Zheng
