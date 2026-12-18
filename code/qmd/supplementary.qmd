@@ -19,12 +19,12 @@ set_color_scheme("color")
 
 Our studies were pre-registered on AsPredicted ([Study 1](https://aspredicted.org/mv2z-t7dw.pdf), [Study 2](https://aspredicted.org/z378hg.pdf)). To maintain a focused presentation of analysis results and prevent scope creep, several analyses and presentation formats deviate from the initial pre-registration documents. @tbl-pre-reg-deviations details these deviations and their justifications.
 
-| Topic / Variable | Pre-registered Plan | Actual Implementation in Main Text | Justification |
+| Topic / Variable | Pre-registered Plan | Actual Implementation | Justification |
 |:---|:---|:---|:---|
 | **Primary Predictor Choice** | Test both self-identified religiosity and religious behavior frequency. | Focused on religious behavior frequency as the primary predictor in main text for Question 3 and 4. Self-identified religiosity results are reported in the Supplementary Materials. | Religious behavior frequency measures concrete frequency of attendance and prayer, anchoring on frequency from never to more than once every day. It also exhibited consistently larger effect sizes.|
 | **Outcome (DV) Selection** | Test both frequency of and interest in seeking moral advice from AI chatbots. | Focused on **Frequency** as the primary outcome in the main text. Interest-based results are reported in the Supplementary Materials. | Moving the secondary interest outcome to the supplement reduces main-text length and redundancy, as results for Interest largely mirror those for Frequency. |
 | **Model Presentation** | Simple linear regressions for primary hypotheses. | Presented the multiple regression models controlling for demographic covariates in the main text and simple regressionsin the Supplementary Material for Questions 1 and 2. | Control for demographic covariates is more conservative and robust. Moving simple regressions to the supplement reduces main-text table size and redundancy. |
-| **Parallel Mediation** | Study 1: separate mediation models only. Study 2: separate mediation models, then one parallel model with every mediator that showed a significant indirect association, if multicollinearity was not a problem. | Saturated parallel models with cluster-representative mediators in both studies. | The pre-registration did not specify how to structure the parallel models. From each cluster with at least one significant indirect association in the single-mediator models, we chose the candidate mediator with the largest proportion mediated, to minimize criterion contamination among highly correlated scales. |
+| **Parallel Mediation** | Study 1: separate mediation models only. Study 2: separate mediation models, then one parallel model with every mediator that showed a significant indirect association, if multicollinearity was not a problem. | Parallel mediation models in both studies, built in four steps (see the Analysis subsection of the Method in the main text). | The pre-registration did not specify how to select mediators for the parallel model. The Analysis subsection of the Method in the main text describes the selection steps and the reason for each. We estimated a parallel model in Study 1 as well, following the same steps. |
 | **Study 2 Moderation** | Moderated mediation, with the two access measures entered as moderators in the mediation model. | Simple moderation of the association between religiosity and seeking moral advice from AI chatbots, tested separately for each access measure. | We used simple moderation models because they address the same question, whether access changes the association, and are easier to interpret. |
 | **Study 1 General Topic Data** | Collect and analyze general (non-moral) advice seeking and truth objectivity. | Excluded general-topic analyses from the text. | Study 1 collected 12 split hypotheses across general vs. moral and self-identified religiosity vs. religious behavior frequency. The general advice-seeking measures showed a similar but somewhat weaker pattern (religious behavior frequency and frequency of seeking advice from AI chatbots: general advice, *r* = `r fmt_no_zero(cor(s1_core$Rel_Behavior_Freq, s1_general$AI_Frequency))`; moral advice, *r* = `r fmt_no_zero(cor(s1_core$Rel_Behavior_Freq, s1_core$AI_Moral_Frequency))`). We focused on moral advice because seeking moral advice differs from seeking advice in general: laypeople expect a moral expert to be virtuous and other kinds of experts to be knowledgeable [@schmittat2020], and people are averse to AI in the moral domain [@bigman2018]. Moral advice is thus the more counterintuitive domain for AI chatbots and the more relevant domain for religiosity. We therefore omitted general-topic analyses for brevity. All raw data and codebooks are published on OSF for public review. |
 
@@ -34,7 +34,7 @@ Our studies were pre-registered on AsPredicted ([Study 1](https://aspredicted.or
 
 Three measures were revised between studies: self-identified religiosity was rescaled from 5-point to 7-point to match the response format of all other measures; belief in moral objectivity was changed from a bipolar slider (-50~+50) to a 7-point Likert scale to standardize the response format; and in perceived authority of AI chatbots as moral advisors, the word *accurate* was removed (i.e., "trusted authorities for giving accurate moral advice" became "trusted authorities to give moral advice") to better reflect the nature of advice-seeking. Several measures from Study 1 were not included in Study 2 to narrow the research focus and reduce respondent burden. @tbl-methods gives the source or wording, number of items, response scale, and reliability of every measure used across the two pre-registered studies. 
 
-| Measure | Source or wording | Items | Response scale | Reliability, Study 1 | Reliability, Study 2 |
+| Measure | Source or wording | # of items | Response scale | Reliability, Study 1 | Reliability, Study 2 |
 |:------------|:------------------------------|:----|:--------------|:-------|:-------|
 | **Predictors** |  |  |  |  |  |
 | Self-Identified Religiosity | "To what extent do you consider yourself to be religious?" | 1 | Study 1: 1 = *not at all*, 5 = *very*. Study 2: 1 = *not at all*, 7 = *extremely* | Single item | Single item |
@@ -71,20 +71,23 @@ Three measures were revised between studies: self-identified religiosity was res
 
 : Variables Used in Study 1 and Study 2 {#tbl-methods}
 
-*Note: Measures shown with their wording were written for these studies. Reliability is Cronbach's α for measures with three or more items or the correlation between the two items for religious behavior frequency. The 18 listed sources were social media, legacy media (e.g., newspaper, television), family, friends, colleagues and coworkers, religious or spiritual practices (e.g., praying or meditation), religious texts (e.g., Bible, Koran, Torah), religious leaders (e.g., priests, ministers, imams, rabbis), influencers, public figures, internet search, community leaders, educators, books, historical figures, online forums, chatbots/AI assistants, and yourself (use your own judgment). The 13 non-AI, non-religious sources exclude chatbots/AI assistants, yourself, and the three religious sources (religious or spiritual practices, religious texts, and religious leaders). Scores are item means for religious behavior frequency and the 13-source measures. †Results for this outcome are reported in the Supplementary Materials. ‡Spirituality was not part of our pre-registered models. It correlated with self-identified religiosity at r = `r spirit_cor$s1[["Religiosity"]]` in Study 1 and r = `r spirit_cor$s2[["Religiosity"]]` in Study 2, and with religious behavior frequency at r = `r spirit_cor$s1[["Rel_Behavior_Freq"]]` in Study 1 and r = `r spirit_cor$s2[["Rel_Behavior_Freq"]]` in Study 2. Both religiosity measures remained significantly associated with the frequency of seeking moral advice from AI chatbots when we entered spirituality alongside them (self-identified religiosity: β = `r spirit_reg$rel_s1[["beta"]]`, p `r spirit_reg$rel_s1[["p"]]` in Study 1, and β = `r spirit_reg$rel_s2[["beta"]]`, p `r spirit_reg$rel_s2[["p"]]` in Study 2; religious behavior frequency: β = `r spirit_reg$rbf_s1[["beta"]]`, p `r spirit_reg$rbf_s1[["p"]]` in Study 1, and β = `r spirit_reg$rbf_s2[["beta"]]`, p `r spirit_reg$rbf_s2[["p"]]` in Study 2).*
+*Note.* Measures shown with their wording were written for these studies. Reliability is Cronbach's α for measures with three or more items or the correlation between the two items for religious behavior frequency. The 18 listed sources were social media, legacy media (e.g., newspaper, television), family, friends, colleagues and coworkers, religious or spiritual practices (e.g., praying or meditation), religious texts (e.g., Bible, Koran, Torah), religious leaders (e.g., priests, ministers, imams, rabbis), influencers, public figures, internet search, community leaders, educators, books, historical figures, online forums, chatbots/AI assistants, and yourself (use your own judgment). The 13 non-AI, non-religious sources exclude chatbots/AI assistants, yourself, and the three religious sources (religious or spiritual practices, religious texts, and religious leaders). Scores are item means for religious behavior frequency and the 13-source measures. †Results for this outcome are reported in the Supplementary Materials. ‡Spirituality was not part of our pre-registered models. It correlated with self-identified religiosity at *r* = `r spirit_cor$s1[["Religiosity"]]` in Study 1 and *r* = `r spirit_cor$s2[["Religiosity"]]` in Study 2, and with religious behavior frequency at *r* = `r spirit_cor$s1[["Rel_Behavior_Freq"]]` in Study 1 and *r* = `r spirit_cor$s2[["Rel_Behavior_Freq"]]` in Study 2. Both religiosity measures remained significantly associated with the frequency of seeking moral advice from AI chatbots when we entered spirituality alongside them (self-identified religiosity: β = `r spirit_reg$rel_s1[["beta"]]`, *p* `r spirit_reg$rel_s1[["p"]]` in Study 1, and β = `r spirit_reg$rel_s2[["beta"]]`, *p* `r spirit_reg$rel_s2[["p"]]` in Study 2; religious behavior frequency: β = `r spirit_reg$rbf_s1[["beta"]]`, *p* `r spirit_reg$rbf_s1[["p"]]` in Study 1, and β = `r spirit_reg$rbf_s2[["beta"]]`, *p* `r spirit_reg$rbf_s2[["p"]]` in Study 2).
 
 ## Demographic Characteristics of Included Participants in Study 1 and Study 2
 
 The demographic characteristics of the included participants in Study 1 and Study 2 are presented in @tbl-participants.
 
 ```{r participants_data, include=FALSE}
+# A cell with no participants reads "0 (0.00%)", or is missing when the category is absent from that sample
+is_zero_count <- function(x) is.na(x) | grepl("^0 \\(0(\\.0+)?%\\)$", x)
+
 demo_s1  <- create_demo_summary(Study1, "Study 1")
 demo_s2  <- create_demo_summary(Study2, "Study 2")
 
 demo_all <- demo_s1 %>%
   full_join(demo_s2, by = "Characteristic") %>%
   dplyr::select(Characteristic, `Study 1`, `Study 2`) %>%
-  filter(!(`Study 1` == "0 (0%)" & `Study 2` == "0 (0%)"))
+  filter(!(is_zero_count(`Study 1`) & is_zero_count(`Study 2`)))
 ```
 
 ```{r tbl-participants}
@@ -845,7 +848,7 @@ demo_p2  <- create_demo_summary(P2, "Pilot 2")
 demo_pilot <- demo_p1 %>%
   full_join(demo_p2, by = "Characteristic") %>%
   dplyr::select(Characteristic, `Pilot 1`, `Pilot 2`) %>%
-  filter(!(`Pilot 1` == "0 (0%)" & `Pilot 2` == "0 (0%)"))
+  filter(!(is_zero_count(`Pilot 1`) & is_zero_count(`Pilot 2`)))
 ```
 
 ```{r tbl-pilot-participants}
