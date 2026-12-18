@@ -50,7 +50,7 @@ author-note:
     related-report: "A preprint of this manuscript is available at (https://osf.io/preprints/psyarxiv/z3y5d_v3)."
     conflict-of-interest: "The authors have no conflicts of interest to disclose."
     financial-support: "This study was supported by the Alfred P. Sloan Foundation (G-2024-22462)."
-    gratitude: "We thank Ehri Ryu for statistics advice, Tal Eyal and two anonymous reviewers for feedback on an earlier version of this manuscript."
+    gratitude: "We thank Jordan Wylie for inspiring the list of advice sources, Ehri Ryu for statistics advice, and Tal Eyal and two anonymous reviewers for feedback on an earlier version of this manuscript."
 word-count: true
 mask: false
 suppress-credit-statement: true
